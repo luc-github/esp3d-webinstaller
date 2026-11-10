@@ -38,7 +38,6 @@
           "id": "2.0.0a13",
           "version": "2.0.0a13",
           "active": true,
-          "versionTag": "new",
           "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_fluidnc/2.0.0a13/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_fluidnc/2.0.0a13/esp3dfw.bin",
           "firmware": {
@@ -109,8 +108,7 @@
         {
           "id": "2.0.0a13",
           "version": "2.0.0a13",
-          "active": true,
-          "versionTag": "new",
+          "active": false,
           "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a13/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a13/esp3dfw.bin",
           "firmware": {
@@ -130,6 +128,32 @@
               { "file": "factory_8MB.bin", "offset": "0x770000" }
             ]
           }
+        },
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a14",
+            "files": [
+              { "file": "bootloader_8MB.bin", "offset": "0x1000" },
+              { "file": "partitions_8mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_8MB.bin", "offset": "0x10000" },
+              { "file": "firmware_8MB_wifi_fluidnc.bin", "offset": "0x20000" },
+              { "file": "ui_resources_8MB_wifi_fluidnc.bin", "offset": "0x620000" },
+              { "file": "factory_8MB.bin", "offset": "0x780000" }
+            ]
+          }
         }
       ],
       "image": "images/pibot_cnc_pendant_4.0.png",
@@ -139,10 +163,157 @@
       "icon_right": "images/wifi.png",
       "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
       "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
-      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a13/esp3dfw.bin",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc_2.0.0a14.zip",
       "badge": {
-        "en": "Version 8MB Wifi 2026/05/03",
-        "fr": "Version 8MB Wifi 2026/05/03"
+        "en": "Version 8MB Wifi 2026/11/10",
+        "fr": "Version 8MB Wifi 2026/11/10"
+      }
+    },
+    {
+      "id": "btpendantfluidnc8serial",
+      "name": "Firmware for\nPibot CNC pendant V4.0",
+      "enabled": true,
+      "description": {
+        "en": "Control your FluidNC CNC using a serial connection only (no WiFi, no Bluetooth: maximum free memory).\\nProfessional pendant with jog control, feed rate override, and real-time status display.",
+        "fr": "Contrôlez votre CNC FluidNC avec une connexion série uniquement (ni WiFi, ni Bluetooth : mémoire libre maximale). Commande déportée professionnelle avec contrôle de jog, override de vitesse et affichage temps réel."
+      },
+      "versions": [
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_fluidnc/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_fluidnc_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_fluidnc/2.0.0a14",
+            "files": [
+              { "file": "bootloader_8MB.bin", "offset": "0x1000" },
+              { "file": "partitions_8mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_8MB.bin", "offset": "0x10000" },
+              { "file": "firmware_8MB_serial_fluidnc.bin", "offset": "0x20000" },
+              { "file": "ui_resources_8MB_serial_fluidnc.bin", "offset": "0x620000" },
+              { "file": "factory_8MB.bin", "offset": "0x780000" }
+            ]
+          }
+        }
+      ],
+      "image": "images/pibot_cnc_pendant_4.0.png",
+      "bootGuideImage": "images/boot-button-guide.svg",
+      "icon_left": "images/fluidnc.svg",
+      "badgeImage": "images/8MB.png",
+      "icon_right": "images/serial.svg",
+      "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
+      "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_fluidnc_2.0.0a14.zip",
+      "badge": {
+        "en": "Version 8MB Serial 2026/11/10",
+        "fr": "Version 8MB Serial 2026/11/10"
+      }
+    },
+    {
+      "id": "btpendantfluidnc8btserial",
+      "name": "Firmware for\nPibot CNC pendant V4.0",
+      "enabled": true,
+      "description": {
+        "en": "Control your FluidNC CNC using Bluetooth Serial (SPP) or serial connection.\\nProfessional wireless pendant with jog control, feed rate override, and real-time status display.",
+        "fr": "Contrôlez votre CNC FluidNC avec Bluetooth Serial (SPP) ou connexion série. Commande déportée professionnelle avec contrôle de jog, override de vitesse et affichage temps réel."
+      },
+      "versions": [
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_fluidnc/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_fluidnc_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_fluidnc/2.0.0a14",
+            "files": [
+              { "file": "bootloader_8MB.bin", "offset": "0x1000" },
+              { "file": "partitions_8mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_8MB.bin", "offset": "0x10000" },
+              { "file": "firmware_8MB_bt_serial_fluidnc.bin", "offset": "0x20000" },
+              { "file": "ui_resources_8MB_bt_serial_fluidnc.bin", "offset": "0x620000" },
+              { "file": "factory_8MB.bin", "offset": "0x780000" }
+            ]
+          }
+        }
+      ],
+      "image": "images/pibot_cnc_pendant_4.0.png",
+      "bootGuideImage": "images/boot-button-guide.svg",
+      "icon_left": "images/fluidnc.svg",
+      "badgeImage": "images/8MB.png",
+      "icon_right": "images/bt_serial.svg",
+      "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
+      "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_fluidnc_2.0.0a14.zip",
+      "badge": {
+        "en": "Version 8MB BT Serial 2026/11/10",
+        "fr": "Version 8MB BT Serial 2026/11/10"
+      }
+    },
+    {
+      "id": "btpendantfluidnc8btble",
+      "name": "Firmware for\nPibot CNC pendant V4.0",
+      "enabled": true,
+      "description": {
+        "en": "Control your FluidNC CNC using Bluetooth Low Energy (BLE) or serial connection.\\nProfessional wireless pendant with jog control, feed rate override, and real-time status display.",
+        "fr": "Contrôlez votre CNC FluidNC avec Bluetooth Low Energy (BLE) ou connexion série. Commande déportée professionnelle avec contrôle de jog, override de vitesse et affichage temps réel."
+      },
+      "versions": [
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_fluidnc/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_fluidnc_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_fluidnc/2.0.0a14",
+            "files": [
+              { "file": "bootloader_8MB.bin", "offset": "0x1000" },
+              { "file": "partitions_8mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_8MB.bin", "offset": "0x10000" },
+              { "file": "firmware_8MB_bt_ble_fluidnc.bin", "offset": "0x20000" },
+              { "file": "ui_resources_8MB_bt_ble_fluidnc.bin", "offset": "0x620000" },
+              { "file": "factory_8MB.bin", "offset": "0x780000" }
+            ]
+          }
+        }
+      ],
+      "image": "images/pibot_cnc_pendant_4.0.png",
+      "bootGuideImage": "images/boot-button-guide.svg",
+      "icon_left": "images/fluidnc.svg",
+      "badgeImage": "images/8MB.png",
+      "icon_right": "images/bt_ble.svg",
+      "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
+      "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_fluidnc_2.0.0a14.zip",
+      "badge": {
+        "en": "Version 8MB BT BLE 2026/11/10",
+        "fr": "Version 8MB BT BLE 2026/11/10"
       }
     },
     {
@@ -182,7 +353,6 @@
           "id": "2.0.0a13",
           "version": "2.0.0a13",
           "active": true,
-          "versionTag": "new",
           "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_fluidnc/2.0.0a13/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_fluidnc/2.0.0a13/esp3dfw.bin",
           "firmware": {
@@ -253,8 +423,7 @@
         {
           "id": "2.0.0a13",
           "version": "2.0.0a13",
-          "active": true,
-          "versionTag": "new",
+          "active": false,
           "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a13/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a13/esp3dfw.bin",
           "firmware": {
@@ -274,6 +443,32 @@
               { "file": "factory_4MB.bin", "offset": "0x3B0000" }
             ]
           }
+        },
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a14",
+            "files": [
+              { "file": "bootloader_4MB.bin", "offset": "0x1000" },
+              { "file": "partitions_4mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_4MB.bin", "offset": "0x10000" },
+              { "file": "firmware_4MB_wifi_fluidnc.bin", "offset": "0x20000" },
+              { "file": "ui_resources_4MB_wifi_fluidnc.bin", "offset": "0x2A0000" },
+              { "file": "factory_4MB.bin", "offset": "0x3A0000" }
+            ]
+          }
         }
       ],
       "image": "images/pibot_cnc_pendant_4.0.png",
@@ -283,30 +478,353 @@
       "icon_right": "images/wifi.png",
       "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
       "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
-      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a13/esp3dfw.bin",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc_2.0.0a14.zip",
       "badge": {
-        "en": "Version 4MB Wifi 2026/05/03",
-        "fr": "Version 4MB Wifi 2026/05/03"
+        "en": "Version 4MB Wifi 2026/11/10",
+        "fr": "Version 4MB Wifi 2026/11/10"
       }
     },
     {
-      "id": "btpendantgrblhal",
+      "id": "btpendantfluidnc4serial",
       "name": "Firmware for\nPibot CNC pendant V4.0",
-      "enabled": false,
+      "enabled": true,
       "description": {
-        "en": "Control your grblHAL CNC using bluetooth or serial connection. Compatible with grblHAL firmware, featuring advanced machining controls.",
-        "fr": "Contrôlez votre CNC grblHAL avec bluetooth ou connection série. Compatible avec le firmware grblHAL, avec contrôles d'usinage avancés."
+        "en": "Control your FluidNC CNC using a serial connection only (no WiFi, no Bluetooth: maximum free memory).\\nProfessional pendant with jog control, feed rate override, and real-time status display.",
+        "fr": "Contrôlez votre CNC FluidNC avec une connexion série uniquement (ni WiFi, ni Bluetooth : mémoire libre maximale). Commande déportée professionnelle avec contrôle de jog, override de vitesse et affichage temps réel."
       },
-      "version": "1.0.0 for grblHAL",
-      "firmware": "firmwaregrblhal.bin",
+      "versions": [
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_serial_fluidnc/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_serial_fluidnc_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_4MB_serial_fluidnc/2.0.0a14",
+            "files": [
+              { "file": "bootloader_4MB.bin", "offset": "0x1000" },
+              { "file": "partitions_4mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_4MB.bin", "offset": "0x10000" },
+              { "file": "firmware_4MB_serial_fluidnc.bin", "offset": "0x20000" },
+              { "file": "ui_resources_4MB_serial_fluidnc.bin", "offset": "0x2A0000" },
+              { "file": "factory_4MB.bin", "offset": "0x3A0000" }
+            ]
+          }
+        }
+      ],
+      "image": "images/pibot_cnc_pendant_4.0.png",
+      "bootGuideImage": "images/boot-button-guide.svg",
+      "icon_left": "images/fluidnc.svg",
+      "badgeImage": "images/4MB.png",
+      "icon_right": "images/serial.svg",
+      "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
+      "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_serial_fluidnc_2.0.0a14.zip",
+      "badge": {
+        "en": "Version 4MB Serial 2026/11/10",
+        "fr": "Version 4MB Serial 2026/11/10"
+      }
+    },
+    {
+      "id": "btpendantfluidnc4btserial",
+      "name": "Firmware for\nPibot CNC pendant V4.0",
+      "enabled": true,
+      "description": {
+        "en": "Control your FluidNC CNC using Bluetooth Serial (SPP) or serial connection.\\nProfessional wireless pendant with jog control, feed rate override, and real-time status display.",
+        "fr": "Contrôlez votre CNC FluidNC avec Bluetooth Serial (SPP) ou connexion série. Commande déportée professionnelle avec contrôle de jog, override de vitesse et affichage temps réel."
+      },
+      "versions": [
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_serial_fluidnc/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_serial_fluidnc_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_serial_fluidnc/2.0.0a14",
+            "files": [
+              { "file": "bootloader_4MB.bin", "offset": "0x1000" },
+              { "file": "partitions_4mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_4MB.bin", "offset": "0x10000" },
+              { "file": "firmware_4MB_bt_serial_fluidnc.bin", "offset": "0x20000" },
+              { "file": "ui_resources_4MB_bt_serial_fluidnc.bin", "offset": "0x2A0000" },
+              { "file": "factory_4MB.bin", "offset": "0x3A0000" }
+            ]
+          }
+        }
+      ],
+      "image": "images/pibot_cnc_pendant_4.0.png",
+      "bootGuideImage": "images/boot-button-guide.svg",
+      "icon_left": "images/fluidnc.svg",
+      "badgeImage": "images/4MB.png",
+      "icon_right": "images/bt_serial.svg",
+      "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
+      "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_serial_fluidnc_2.0.0a14.zip",
+      "badge": {
+        "en": "Version 4MB BT Serial 2026/11/10",
+        "fr": "Version 4MB BT Serial 2026/11/10"
+      }
+    },
+    {
+      "id": "btpendantfluidnc4btble",
+      "name": "Firmware for\nPibot CNC pendant V4.0",
+      "enabled": true,
+      "description": {
+        "en": "Control your FluidNC CNC using Bluetooth Low Energy (BLE) or serial connection.\\nProfessional wireless pendant with jog control, feed rate override, and real-time status display.",
+        "fr": "Contrôlez votre CNC FluidNC avec Bluetooth Low Energy (BLE) ou connexion série. Commande déportée professionnelle avec contrôle de jog, override de vitesse et affichage temps réel."
+      },
+      "versions": [
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_ble_fluidnc/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_ble_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_ble_fluidnc_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_ble_fluidnc/2.0.0a14",
+            "files": [
+              { "file": "bootloader_4MB.bin", "offset": "0x1000" },
+              { "file": "partitions_4mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_4MB.bin", "offset": "0x10000" },
+              { "file": "firmware_4MB_bt_ble_fluidnc.bin", "offset": "0x20000" },
+              { "file": "ui_resources_4MB_bt_ble_fluidnc.bin", "offset": "0x2A0000" },
+              { "file": "factory_4MB.bin", "offset": "0x3A0000" }
+            ]
+          }
+        }
+      ],
+      "image": "images/pibot_cnc_pendant_4.0.png",
+      "bootGuideImage": "images/boot-button-guide.svg",
+      "icon_left": "images/fluidnc.svg",
+      "badgeImage": "images/4MB.png",
+      "icon_right": "images/bt_ble.svg",
+      "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
+      "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_ble_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_ble_fluidnc_2.0.0a14.zip",
+      "badge": {
+        "en": "Version 4MB BT BLE 2026/11/10",
+        "fr": "Version 4MB BT BLE 2026/11/10"
+      }
+    },
+    {
+      "id": "btpendantgrblhal8serial",
+      "name": "Firmware for\nPibot CNC pendant V4.0",
+      "enabled": true,
+      "description": {
+        "en": "Control your grblHAL CNC using a serial connection only (no WiFi, no Bluetooth: maximum free memory).\\nProfessional pendant with jog control, feed rate override, and real-time status display.",
+        "fr": "Contrôlez votre CNC grblHAL avec une connexion série uniquement (ni WiFi, ni Bluetooth : mémoire libre maximale). Commande déportée professionnelle avec contrôle de jog, override de vitesse et affichage temps réel."
+      },
+      "versions": [
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_grblhal/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_grblhal_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_grblhal/2.0.0a14",
+            "files": [
+              { "file": "bootloader_8MB.bin", "offset": "0x1000" },
+              { "file": "partitions_8mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_8MB.bin", "offset": "0x10000" },
+              { "file": "firmware_8MB_serial_grblhal.bin", "offset": "0x20000" },
+              { "file": "ui_resources_8MB_serial_grblhal.bin", "offset": "0x620000" },
+              { "file": "factory_8MB.bin", "offset": "0x780000" }
+            ]
+          }
+        }
+      ],
       "image": "images/pibot_cnc_pendant_4.0.png",
       "bootGuideImage": "images/boot-button-guide.svg",
       "icon_left": "images/grblHAL.svg",
+      "badgeImage": "images/8MB.png",
+      "icon_right": "images/serial.svg",
       "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
       "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_grblhal_2.0.0a14.zip",
       "badge": {
-        "en": "Coming Soon",
-        "fr": "Bientôt"
+        "en": "Version 8MB Serial 2026/11/10",
+        "fr": "Version 8MB Serial 2026/11/10"
+      }
+    },
+    {
+      "id": "btpendantgrblhal8wifi",
+      "name": "Firmware for\nPibot CNC pendant V4.0",
+      "enabled": true,
+      "description": {
+        "en": "Control your grblHAL CNC using wifi or serial connection.\\nProfessional wireless pendant with jog control, feed rate override, and real-time status display.",
+        "fr": "Contrôlez votre CNC grblHAL avec wifi ou connection série. Commande déportée professionnelle avec contrôle de jog, override de vitesse et affichage temps réel."
+      },
+      "versions": [
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_grblhal/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_grblhal_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_grblhal/2.0.0a14",
+            "files": [
+              { "file": "bootloader_8MB.bin", "offset": "0x1000" },
+              { "file": "partitions_8mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_8MB.bin", "offset": "0x10000" },
+              { "file": "firmware_8MB_wifi_grblhal.bin", "offset": "0x20000" },
+              { "file": "ui_resources_8MB_wifi_grblhal.bin", "offset": "0x620000" },
+              { "file": "factory_8MB.bin", "offset": "0x780000" }
+            ]
+          }
+        }
+      ],
+      "image": "images/pibot_cnc_pendant_4.0.png",
+      "bootGuideImage": "images/boot-button-guide.svg",
+      "icon_left": "images/grblHAL.svg",
+      "badgeImage": "images/8MB.png",
+      "icon_right": "images/wifi.png",
+      "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
+      "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_grblhal_2.0.0a14.zip",
+      "badge": {
+        "en": "Version 8MB Wifi 2026/11/10",
+        "fr": "Version 8MB Wifi 2026/11/10"
+      }
+    },
+    {
+      "id": "btpendantgrblhal8btserial",
+      "name": "Firmware for\nPibot CNC pendant V4.0",
+      "enabled": true,
+      "description": {
+        "en": "Control your grblHAL CNC using Bluetooth Serial (SPP) or serial connection.\\nProfessional wireless pendant with jog control, feed rate override, and real-time status display.",
+        "fr": "Contrôlez votre CNC grblHAL avec Bluetooth Serial (SPP) ou connexion série. Commande déportée professionnelle avec contrôle de jog, override de vitesse et affichage temps réel."
+      },
+      "versions": [
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_grblhal/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_grblhal_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_grblhal/2.0.0a14",
+            "files": [
+              { "file": "bootloader_8MB.bin", "offset": "0x1000" },
+              { "file": "partitions_8mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_8MB.bin", "offset": "0x10000" },
+              { "file": "firmware_8MB_bt_serial_grblhal.bin", "offset": "0x20000" },
+              { "file": "ui_resources_8MB_bt_serial_grblhal.bin", "offset": "0x620000" },
+              { "file": "factory_8MB.bin", "offset": "0x780000" }
+            ]
+          }
+        }
+      ],
+      "image": "images/pibot_cnc_pendant_4.0.png",
+      "bootGuideImage": "images/boot-button-guide.svg",
+      "icon_left": "images/grblHAL.svg",
+      "badgeImage": "images/8MB.png",
+      "icon_right": "images/bt_serial.svg",
+      "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
+      "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_grblhal_2.0.0a14.zip",
+      "badge": {
+        "en": "Version 8MB BT Serial 2026/11/10",
+        "fr": "Version 8MB BT Serial 2026/11/10"
+      }
+    },
+    {
+      "id": "btpendantgrblhal8btble",
+      "name": "Firmware for\nPibot CNC pendant V4.0",
+      "enabled": true,
+      "description": {
+        "en": "Control your grblHAL CNC using Bluetooth Low Energy (BLE) or serial connection.\\nProfessional wireless pendant with jog control, feed rate override, and real-time status display.",
+        "fr": "Contrôlez votre CNC grblHAL avec Bluetooth Low Energy (BLE) ou connexion série. Commande déportée professionnelle avec contrôle de jog, override de vitesse et affichage temps réel."
+      },
+      "versions": [
+        {
+          "id": "2.0.0a14",
+          "version": "2.0.0a14",
+          "active": true,
+          "versionTag": "new",
+          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_grblhal/2.0.0a14/releasenotes.html",
+          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_grblhal_2.0.0a14.zip",
+          "firmware": {
+            "meta": {
+              "chip": "esp32",
+              "flash_mode": "dio",
+              "flash_freq": "80m",
+              "before": "default_reset",
+              "after": "hard_reset"
+            },
+            "root": "ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_grblhal/2.0.0a14",
+            "files": [
+              { "file": "bootloader_8MB.bin", "offset": "0x1000" },
+              { "file": "partitions_8mb.bin", "offset": "0xC000" },
+              { "file": "ota_data_initial_8MB.bin", "offset": "0x10000" },
+              { "file": "firmware_8MB_bt_ble_grblhal.bin", "offset": "0x20000" },
+              { "file": "ui_resources_8MB_bt_ble_grblhal.bin", "offset": "0x620000" },
+              { "file": "factory_8MB.bin", "offset": "0x780000" }
+            ]
+          }
+        }
+      ],
+      "image": "images/pibot_cnc_pendant_4.0.png",
+      "bootGuideImage": "images/boot-button-guide.svg",
+      "icon_left": "images/grblHAL.svg",
+      "badgeImage": "images/8MB.png",
+      "icon_right": "images/bt_ble.svg",
+      "url": "https://www.pibot.com/pibot-cnc-pendant-v4",
+      "documentation": "https://wiki.pibot.com/doku.php?id=pibot_cnc_laser_series:cnc_pendant_v4:start",
+      "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_grblhal_2.0.0a14.zip",
+      "badge": {
+        "en": "Version 8MB BT BLE 2026/11/10",
+        "fr": "Version 8MB BT BLE 2026/11/10"
       }
     }
   ]

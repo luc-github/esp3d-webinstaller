@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pibot CNC Pendant Firmware</title>
+    <style>
+
+:root {
+    --color-fg-default: #1f2328;
+    --color-fg-muted: #656d76;
+    --color-bg-default: #ffffff;
+    --color-border-default: #d0d7de;
+    --color-accent-fg: #0969da;
+    --color-accent-emphasis: #0969da;
+    --color-success-fg: #1a7f37;
+    --color-danger-fg: #d1242f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-fg-default);
+    background-color: var(--color-bg-default);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 24px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 2em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--color-border-default);
+}
+
+h2 {
+    font-size: 1.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--color-border-default);
+}
+
+h3 {
+    font-size: 1.25em;
+}
+
+h4 {
+    font-size: 1em;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+a {
+    color: var(--color-accent-fg);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+ul, ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+li {
+    margin-top: 4px;
+}
+
+li + li {
+    margin-top: 4px;
+}
+
+/* Nested lists */
+ul ul, ol ul, ul ol, ol ol {
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 85%;
+    padding: 0.2em 0.4em;
+    background-color: rgba(175, 184, 193, 0.2);
+    border-radius: 6px;
+}
+
+pre {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 85%;
+    padding: 16px;
+    overflow: auto;
+    line-height: 1.45;
+    background-color: #f6f8fa;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+pre code {
+    padding: 0;
+    background-color: transparent;
+    border-radius: 0;
+}
+
+blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: var(--color-fg-muted);
+    border-left: 0.25em solid var(--color-border-default);
+}
+
+hr {
+    height: 0.25em;
+    padding: 0;
+    margin: 24px 0;
+    background-color: var(--color-border-default);
+    border: 0;
+}
+
+table {
+    border-spacing: 0;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+table th, table td {
+    padding: 6px 13px;
+    border: 1px solid var(--color-border-default);
+}
+
+table th {
+    font-weight: 600;
+    background-color: #f6f8fa;
+}
+
+table tr:nth-child(2n) {
+    background-color: #f6f8fa;
+}
+
+strong {
+    font-weight: 600;
+}
+
+em {
+    font-style: italic;
+}
+
+sub {
+    font-size: 75%;
+    color: var(--color-fg-muted);
+}
+
+/* Emoji support */
+.emoji {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* Anchor links */
+a[id] {
+    display: block;
+    position: relative;
+    top: -10px;
+    visibility: hidden;
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white;
+    }
+    .container {
+        max-width: none;
+        padding: 20px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+<h1>Pibot CNC Pendant Firmware</h1>
+<h2>v2.0.0a14 - Public Alpha</h2>
+<p><em>2026-05-12 to 2026-11-08</em></p>
+<p>grblHAL support on the PiBot pendant is finished next to FluidNC, and all UI resources (icons, fonts, colors, languages, sounds) move to a dedicated partition that users can customize. This release also adds inch/mm support, handwheel jog and a hardened G-code host.</p>
+<p>These notes are the ESP3D-X v2.0.0a14 notes without the parts that do not apply to the PiBot pendant (other boards, web services, authentication, USB CDC).</p>
+<table>
+<thead>
+<tr>
+<th>CNC firmware</th>
+<th>Flash</th>
+<th>Connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FluidNC</td>
+<td>4 MB and 8 MB</td>
+<td>Serial, WiFi (TCP), Bluetooth Serial, Bluetooth BLE</td>
+</tr>
+<tr>
+<td>grblHAL</td>
+<td>8 MB</td>
+<td>Serial, WiFi (TCP), Bluetooth Serial, Bluetooth BLE</td>
+</tr>
+</tbody>
+</table>
+<h2>📋 Table of Contents</h2>
+<ul>
+<li><a href="#new-features">🚀 New Features</a></li>
+<li><a href="#improvements">💪 Improvements</a></li>
+<li><a href="#bug-fixes">🐛 Bug Fixes</a></li>
+<li><a href="#for-developers">🛠️ For Developers</a></li>
+<li><a href="#upgrade-notes">⚠️ Upgrade Notes</a></li>
+</ul>
+<p><a id="new-features"></a></p>
+<h2>🚀 New Features</h2>
+<ul>
+<li><strong>grblHAL support</strong>, started in a13, is finished: tool change, files, macros.</li>
+<li><strong>Customizable UI resources</strong>: icons, fonts, theme colors (4 themes, 26 color tokens), language packs and UI sounds are stored in a <code>ui_resources</code> partition. They can be replaced from the SD card (<code>ui_resources.bin</code>, <code>esp3dtheme.ini</code>, <code>esp3dsound.ini</code>, <code>ui_*.lng</code>, single patches) with the <strong>customization kit</strong> shipped with each firmware variant, or with the new <strong>UI Studio</strong> tool. The kit is self-contained and independent of the source code (no repository, no build environment needed): the default resources of the variant (icons, fonts, colors, sounds, language packs), the Python tools to build <code>ui_resources.bin</code> or single patches, and its documentation (README with the variant's image and font list).</li>
+<li><strong>Inch / mm</strong>: work unit (G20/G21) and report unit (<code>$13</code> / <code>report_inches</code>) handled everywhere; jog step and feed rate lists and probe parameters have one set per unit; unit shown next to positions; new GC State screen to change the coordinate system and the unit.</li>
+<li><strong>Status screen</strong>: work coordinate system selection (G54–G59) and unit change (work unit and report unit together) from the new GC State screen, opened by the G5X / G2X button of the G-code status view.</li>
+<li><strong>Jog</strong>: handwheel jog with adjustable sensitivity, manual (Custom) step and feed rate, WCS button, Zero in the active WCS (<code>G10 L20 P0</code>), Stop Jog / Stop Home button.</li>
+<li><strong>Enter manually</strong> in the WiFi, server and Bluetooth scans: hidden or inactive SSID, server without mDNS (address, then port) or Bluetooth host address, saved then connected like an entry selected in the list; new <strong>BT Host Address</strong> entry in the settings list.</li>
+<li><strong>mDNS device info</strong>: <code>_device-info._tcp</code> service (WiFi variants).</li>
+</ul>
+<p><a id="improvements"></a></p>
+<h2>💪 Improvements</h2>
+<ul>
+<li><strong>G-code streaming</strong>: flow control by planner / RX buffer, keepalive and watchdog, purge and soft reset on controller restart, "reset before resume" after a cancelled probe or tool change.</li>
+<li><strong>Data overflow control</strong>: low-memory admission of incoming lines, detection of UART receive overflows (a broken line is dropped instead of reaching the CNC truncated), complete UART writes, per-source purge on a local buffer overflow, lost / unsent line detection with a notice, and an <strong>Input overflow</strong> alert with Recover when commands were lost.</li>
+<li><strong>Probe and tool change</strong>: whole-sequence timeout, user feed rate for retract, unit restore after probe, FluidNC tool changer detection (<code>$CD</code>).</li>
+<li><strong>Connection</strong>: CNC link status separated from the WiFi, server scan keeps the saved server, output change always applied by a restart.</li>
+<li><strong>Clearer icons</strong>: the spindle and coolant commands M3, M4, M5, M7, M8, M9 now have dedicated icons on the Status screen, and the status query button of the Firmware Status screen has its own icon (circular arrows with a <code>?</code>) instead of the generic refresh icon.</li>
+<li><strong>UI</strong>: LVGL 9.6, centered OK on the circular menu, better status, firmware status and file screens.</li>
+</ul>
+<p><a id="bug-fixes"></a></p>
+<h2>🐛 Bug Fixes</h2>
+<ul>
+<li>White halo on the screen edges at startup, fading after a few minutes: the display driver (ILI9341) no longer overrides the panel's factory VCOM calibration.</li>
+<li>Crash caused by concurrent use of <code>snprintf</code> and the translation service; translated strings with wrong placeholders now fall back to English.</li>
+<li>FluidNC: "no SD card" messages (<code>sdmmc_card_init failed</code>, <code>Failed to mount device</code>, <code>SD Card is inaccessible</code>) were reported as firmware errors; they are now ignored (no ERROR state, no message history entry).</li>
+<li>Probe flow stuck when the firmware was already idle; pause command not working; position display not refreshed after jogging.</li>
+<li>SD file listing losing lines on long listings; IP settings not read correctly; WiFi SSID / password copies.</li>
+<li>Wrong delays (sub-tick waits) in several places; many small fixes from the July and October code audits.</li>
+</ul>
+<p><a id="for-developers"></a></p>
+<h2>🛠️ For Developers</h2>
+<ul>
+<li><strong>Build</strong>: <code>build_mgr.py</code> / <code>flash_mgr.py</code> wizards with back and summary, <code>--clean_first</code>, installer names with log level, feature tags, ui_resources build trailer (variant + version).</li>
+<li><strong>Log backends</strong> (development builds, <code>ESP3D_LOG_BACKEND</code> in <code>cmake/dev_tools.cmake</code>, or <code>-DESP3D_LOG_BACKEND=N</code>): besides the serial console, logs can go to the SD card (<code>/esp3dlog.txt</code>, non-blocking, rotated at 1 MB, keeps the boot) or to telnet (observer build: the WiFi CNC link is disabled, so use it with a serial CNC link). Log hooks let modules observe log calls (pendant error history).</li>
+<li><strong>Code</strong>: sound API (<code>esp3d_sound</code>), <code>ESP3DValues</code> stream values, English-only sources, GPL-3.0-or-later license.</li>
+<li><strong>Correction to the a13 notes — I2C</strong>: the I2C driver API migration announced in a13 ("New I2C Driver Architecture", touch controller ft6336u "updated to use new I2C infrastructure") was <strong>not</strong> done: the shared bus helper and the PiBot touch driver (<code>touch_ft6336u</code>) still use the legacy <code>driver/i2c.h</code> API. The migration is planned for a15.</li>
+<li><strong>Documentation</strong>: codewiki (repository and esp3d.io), user documentation and PDF updated for a14.</li>
+</ul>
+<p><a id="upgrade-notes"></a></p>
+<h2>⚠️ Upgrade Notes</h2>
+<ul>
+<li>The flash layout changed (new <code>ui_resources</code> partition, factory app moved): do a <strong>full flash</strong> with the web installer, an SD-card firmware update is not enough.</li>
+<li>A <code>ui_resources.bin</code> only works with the firmware variant and version of its kit.</li>
+</ul>
+<hr />
+<p><em>Release notes — Pibot CNC Pendant v2.0.0a14</em></p>
+</div>
+</body>
+</html>

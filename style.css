@@ -2116,6 +2116,16 @@ esp-web-install-button button:hover {
 }
 
 
+/* Carousel card: tighten gap between version row and description */
+.carousel-track .project-card > .project-content {
+    padding-top: 8px;
+    padding-bottom: 0;
+}
+
+.carousel-track .project-card .project-badges-row {
+    margin-bottom: 2px;
+}
+
 .project-description {
     padding: 0 20px;
     margin: 2px 0 6px 0;
