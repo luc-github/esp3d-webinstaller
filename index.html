@@ -14,9 +14,29 @@
         <meta name="theme-color" content="#000000"> 
     <!--#endif -->
 
-    <link rel="stylesheet" href="style.css?v=1.0.7">
+    <link rel="stylesheet" href="style.css?v=1.0.8">
+    <!-- Google AdSense script is loaded by js/ads.js (skipped in local dev preview) -->
 </head>
 <body>
+  <div class="page-layout">
+    <!-- left-webinstaller (wide screens only) -->
+    <aside class="ad-slot ad-side ad-left" data-ad-name="left-webinstaller" aria-label="Advertisement">
+        <ins class="adsbygoogle"
+             data-ad-client="ca-pub-7000738315770053"
+             data-ad-slot="2872157957"
+             data-ad-format="vertical"></ins>
+    </aside>
+
+    <div class="page-main">
+    <!-- top-webinstaller -->
+    <div class="ad-slot ad-top" data-ad-name="top-webinstaller" aria-label="Advertisement">
+        <ins class="adsbygoogle"
+             data-ad-client="ca-pub-7000738315770053"
+             data-ad-slot="4269000106"
+             data-ad-format="horizontal"
+             data-full-width-responsive="true"></ins>
+    </div>
+
     <div class="container">
         <div class="header">
             <div class="header-container">
@@ -290,6 +310,25 @@
         </div>
     </div>
 
+    <!-- bottom-webinstaller -->
+    <div class="ad-slot ad-bottom" data-ad-name="bottom-webinstaller" aria-label="Advertisement">
+        <ins class="adsbygoogle"
+             data-ad-client="ca-pub-7000738315770053"
+             data-ad-slot="3105313430"
+             data-ad-format="horizontal"
+             data-full-width-responsive="true"></ins>
+    </div>
+    </div><!-- /page-main -->
+
+    <!-- right-webinstaller (wide screens only) -->
+    <aside class="ad-slot ad-side ad-right" data-ad-name="right-webinstaller" aria-label="Advertisement">
+        <ins class="adsbygoogle"
+             data-ad-client="ca-pub-7000738315770053"
+             data-ad-slot="1387026752"
+             data-ad-format="vertical"></ins>
+    </aside>
+  </div><!-- /page-layout -->
+
     <!-- ESPLoader.js - Local bundle (version 0.4.5) -->
     <script type="module">
         import { Transport, ESPLoader } from './js/esptool-bundle.js';
@@ -299,5 +338,6 @@
     </script>
     <script src="js/version.js?v=1.0.2"></script>
     <script src="js/script.js?v=1.0.8"></script>
+    <script src="js/ads.js?v=1.0.1"></script>
 </body>
 </html>

@@ -27,6 +27,95 @@ body {
     overflow: hidden;
 }
 
+/* ===== PAGE LAYOUT + ADSENSE SLOTS ===== */
+.page-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+}
+
+.page-main {
+    flex: 0 1 900px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.ad-slot {
+    width: 100%;
+    text-align: center;
+}
+
+.ad-slot ins.adsbygoogle {
+    display: block;
+}
+
+/* Hide a slot entirely when Google has no ad to show */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+    display: none;
+}
+
+/* Side skyscrapers: only when there is room next to the 1200px container */
+.ad-side {
+    display: none;
+    flex: 0 0 160px;
+    width: 160px;
+    position: sticky;
+    top: 20px;
+}
+
+.ad-side ins.adsbygoogle {
+    width: 160px;
+    height: 600px;
+}
+
+/* Dev preview placeholders (js/ads.js, localhost or ?adpreview=1) */
+.ad-preview {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 90px;
+    padding: 12px;
+    border: 2px dashed rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 0.85em;
+}
+
+.ad-side .ad-preview {
+    width: 160px;
+    height: 600px;
+}
+
+.ad-preview-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.ad-preview-meta {
+    opacity: 0.8;
+    font-size: 0.85em;
+    word-break: break-all;
+}
+
+@media (min-width: 1201px) {
+    .page-main {
+        flex-basis: 1200px;
+    }
+}
+
+@media (min-width: 1620px) {
+    .ad-side {
+        display: block;
+    }
+}
+
 /* ===== HEADER ===== */
 .header {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);

@@ -126,7 +126,7 @@
         </div>
         
         <div class="content">
-            <p><strong>Last updated:</strong> December 2024</p>
+            <p><strong>Last updated:</strong> November 2026</p>
             
             <h2>Overview</h2>
             <p>
@@ -135,8 +135,10 @@
             </p>
             
             <div class="highlight-box">
-                <strong>Summary:</strong> We collect minimal anonymous data for improving our service. 
-                We do not collect personal information, and all data stays on our servers.
+                <strong>Summary:</strong> We collect minimal anonymous data for improving our service.
+                We do not collect personal information ourselves, and our statistics stay on our servers.
+                The page displays advertising served by Google AdSense, which may use cookies
+                according to the consent choices you make (see <a href="#advertising">Advertising</a>).
             </div>
             
             <h2>Information We Collect</h2>
@@ -176,14 +178,19 @@
             </table>
             
             <h2>Information We Do NOT Collect</h2>
+            <p>The Web Installer itself does not collect or store:</p>
             <ul>
                 <li>Your name, email, or any personal identifiers</li>
                 <li>IP addresses</li>
                 <li>Location data</li>
                 <li>Device serial numbers</li>
                 <li>Any data transmitted to/from your ESP32 device</li>
-                <li>Cookies or tracking identifiers</li>
+                <li>Cookies or tracking identifiers of our own</li>
             </ul>
+            <p>
+                Your preferences (theme, language and serial baud rates) are saved in your browser's
+                local storage. They never leave your device.
+            </p>
             
             <h2>How We Use Information</h2>
             <p>The anonymous data we collect is used to:</p>
@@ -196,7 +203,7 @@
             
             <h2>Data Storage and Security</h2>
             <p>
-                All data is stored on our servers and is not shared with third parties. 
+                The anonymous statistics described above are stored on our servers and are not shared with third parties.
                 Error logs are automatically limited to the 500 most recent entries to minimize data retention.
             </p>
             
@@ -209,12 +216,58 @@
             
             <h2>Third-Party Services</h2>
             <p>
-                This installer uses the open-source ESPTool.js library, which is hosted locally 
-                on our servers. No external CDN or third-party services are loaded when using this tool.
+                This installer uses the open-source ESPTool.js library, which is hosted locally
+                on our servers. The flashing process itself does not rely on any external CDN.
+                The only third-party service loaded by the page is Google AdSense, described below.
             </p>
-            
+
+            <h2 id="advertising">Advertising (Google AdSense)</h2>
+            <p>
+                To help fund the development of ESP3D, this page displays ads served by
+                Google AdSense, as on <a href="https://esp3d.io">esp3d.io</a>. Ads are shown
+                in dedicated areas around the installer and never inside the flashing controls.
+            </p>
+            <ul>
+                <li>
+                    Google and its partners may use cookies or similar technologies to serve ads
+                    and measure their performance, and may receive information such as your IP address,
+                    browser type and the page you are visiting.
+                </li>
+                <li>
+                    Depending on your choices, ads may be personalized based on your previous visits
+                    to this and other websites, or non-personalized (based only on general context
+                    such as the page content and approximate location).
+                </li>
+                <li>
+                    Visitors in the European Economic Area, the United Kingdom and Switzerland are asked
+                    for consent through a Google-certified consent message before any personalized
+                    advertising cookies are used. You can change your choice at any time from the
+                    privacy settings link shown by that message.
+                </li>
+                <li>
+                    You can manage or opt out of personalized advertising in
+                    <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>,
+                    or for many third-party vendors at
+                    <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.
+                </li>
+            </ul>
+            <p>
+                Data collected by Google is processed under Google's own policies. Learn more in
+                <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>
+                and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.
+            </p>
+            <p>
+                Ads have no access to your ESP32 device or to the serial connection used for flashing.
+            </p>
+
             <h2>Your Rights</h2>
-            <p>Since we do not collect personal information, there is no personal data to access, modify, or delete. The anonymous statistics cannot be linked back to individual users.</p>
+            <p>
+                We do not collect personal information ourselves, so we hold no personal data to access,
+                modify, or delete. The anonymous statistics cannot be linked back to individual users.
+                For data processed by Google for advertising, you can exercise your rights through the
+                consent message, <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>
+                or the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.
+            </p>
             
             <h2>Changes to This Policy</h2>
             <p>
@@ -232,7 +285,7 @@
         </div>
         
         <div class="footer">
-            © 2024 ESP3D. All rights reserved.
+            © 2024-2026 ESP3D. All rights reserved.
         </div>
     </div>
 </body>
