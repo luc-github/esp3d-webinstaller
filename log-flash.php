@@ -7,8 +7,10 @@
  * 2. Rate limiting by IP
  * 3. Input validation
  * 4. File size limits
- * 5. Origin/Referer check
+ * 5. Origin/Referer check (a request with neither header is rejected)
  * 6. Honeypot field detection
+ * 7. Known project IDs only (read from config.json on the server)
+ * 8. Every JSON data file is read and written under one exclusive flock
  */
 
 // ============================================
@@ -29,6 +31,14 @@ $config = [
     // Data files (in web root, need write access)
     'counts_file' => __DIR__ . '/flash-counts.json',
     'errors_file' => __DIR__ . '/flash-errors.json',
+
+    // Project list: only the project IDs found in this file are counted
+    'projects_file' => __DIR__ . '/config.json',
+    // IDs the installer itself sends that are not projects in config.json
+    // (js/script.js: 'browser_check' for an unsupported browser, 'unknown'
+    // for an error before a project is selected)
+    'extra_project_ids' => ['browser_check', 'unknown'],
+
     'max_requests_per_minute' => 10,
     'max_requests_per_hour' => 50,
     
@@ -80,6 +90,94 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // ============================================
 
 /**
+ * Open a JSON data file and take an exclusive lock on it.
+ * The file is created if it does not exist. The lock is held until
+ * writeLockedJson() or releaseLockedJson() is called, so a concurrent
+ * request waits instead of reading a value that is about to change.
+ *
+ * Returns ['fp' => resource, 'data' => array] or null on failure.
+ * If the file holds text that is not valid JSON: with $resetInvalid the
+ * data starts empty again; otherwise null is returned and the file is left
+ * untouched (statistics are not overwritten with an empty set).
+ */
+function openLockedJson($file, $resetInvalid = false) {
+    $fp = @fopen($file, 'c+');
+    if ($fp === false) {
+        error_log("ESP Flash Logger: cannot open " . basename($file));
+        return null;
+    }
+    if (!flock($fp, LOCK_EX)) {
+        error_log("ESP Flash Logger: cannot lock " . basename($file));
+        fclose($fp);
+        return null;
+    }
+    $raw = stream_get_contents($fp);
+    $data = [];
+    if ($raw !== false && trim($raw) !== '') {
+        $data = json_decode($raw, true);
+        if (!is_array($data) && $resetInvalid) {
+            error_log("ESP Flash Logger: invalid JSON in " . basename($file) . ", reset");
+            $data = [];
+        } elseif (!is_array($data)) {
+            error_log("ESP Flash Logger: invalid JSON in " . basename($file) . ", not overwritten");
+            flock($fp, LOCK_UN);
+            fclose($fp);
+            return null;
+        }
+    }
+    return ['fp' => $fp, 'data' => $data];
+}
+
+/**
+ * Replace the content of a file opened by openLockedJson(), then unlock it.
+ */
+function writeLockedJson($handle, $data, $flags = 0) {
+    $fp = $handle['fp'];
+    $json = json_encode($data, $flags);
+    $ok = $json !== false
+        && ftruncate($fp, 0)
+        && rewind($fp)
+        && fwrite($fp, $json) === strlen($json)
+        && fflush($fp);
+    flock($fp, LOCK_UN);
+    fclose($fp);
+    return $ok;
+}
+
+/**
+ * Unlock and close a file opened by openLockedJson() without changing it.
+ */
+function releaseLockedJson($handle) {
+    flock($handle['fp'], LOCK_UN);
+    fclose($handle['fp']);
+}
+
+/**
+ * Project IDs that may be counted: the "id" of each project in config.json,
+ * plus the fixed IDs in extra_project_ids.
+ * Returns null if config.json cannot be read.
+ */
+function loadKnownProjectIds($config) {
+    $raw = @file_get_contents($config['projects_file']);
+    if ($raw === false) {
+        error_log("ESP Flash Logger: cannot read " . basename($config['projects_file']));
+        return null;
+    }
+    $projects = json_decode($raw, true);
+    if (!is_array($projects) || !isset($projects['projects']) || !is_array($projects['projects'])) {
+        error_log("ESP Flash Logger: no project list in " . basename($config['projects_file']));
+        return null;
+    }
+    $ids = $config['extra_project_ids'];
+    foreach ($projects['projects'] as $project) {
+        if (is_array($project) && isset($project['id']) && is_string($project['id'])) {
+            $ids[] = $project['id'];
+        }
+    }
+    return $ids;
+}
+
+/**
  * Verify secret key file exists (sanity check)
  * This ensures the script is running on the legitimate server
  */
@@ -118,13 +216,14 @@ function checkRateLimit($config) {
     $ipHash = md5($ip); // Hash IP for privacy
     $now = time();
     
-    $rateLimitFile = $config['rate_limit_file'];
-    $limits = [];
-    
-    // Load existing rate limits
-    if (file_exists($rateLimitFile)) {
-        $limits = json_decode(file_get_contents($rateLimitFile), true) ?? [];
+    // Load existing rate limits and keep the file locked until saved
+    $handle = openLockedJson($config['rate_limit_file'], true);
+    if ($handle === null) {
+        // Cannot open or lock the rate limit file: same as before this
+        // change, the request is not limited (the error is logged)
+        return true;
     }
+    $limits = $handle['data'];
     
     // Clean old entries (older than 1 hour)
     foreach ($limits as $hash => $data) {
@@ -160,11 +259,13 @@ function checkRateLimit($config) {
     // Check limits
     if ($entry['minute_count'] >= $config['max_requests_per_minute']) {
         error_log("ESP Flash Logger: Rate limit exceeded (minute) for IP hash: $ipHash");
+        releaseLockedJson($handle);
         return false;
     }
     
     if ($entry['hour_count'] >= $config['max_requests_per_hour']) {
         error_log("ESP Flash Logger: Rate limit exceeded (hour) for IP hash: $ipHash");
+        releaseLockedJson($handle);
         return false;
     }
     
@@ -172,8 +273,9 @@ function checkRateLimit($config) {
     $entry['minute_count']++;
     $entry['hour_count']++;
     
-    // Save rate limits
-    file_put_contents($rateLimitFile, json_encode($limits), LOCK_EX);
+    // Save rate limits (and unlock)
+    unset($entry);
+    writeLockedJson($handle, $limits);
     
     return true;
 }
@@ -193,10 +295,10 @@ function checkOrigin($config) {
     $checkUrl = $referer ?: $origin;
     
     if (empty($checkUrl)) {
-        // No referer/origin - might be direct request or privacy mode
-        // Allow but log
-        error_log("ESP Flash Logger: Request without Referer/Origin header");
-        return true; // Be lenient, other checks will catch abuse
+        // No Referer and no Origin: not sent by the installer page
+        // (a browser fetch() POST always sends Origin), so reject it
+        error_log("ESP Flash Logger: Request without Referer/Origin header rejected");
+        return false;
     }
     
     $parsedUrl = parse_url($checkUrl);
@@ -237,9 +339,9 @@ function checkHoneypot($data, $config) {
 /**
  * Validate and sanitize input data
  */
-function validateInput($data) {
+function validateInput($data, $knownProjectIds) {
     // Required field: projectId (unique identifier)
-    if (!isset($data['projectId']) || empty($data['projectId'])) {
+    if (!isset($data['projectId']) || empty($data['projectId']) || !is_string($data['projectId'])) {
         return ['valid' => false, 'error' => 'Missing project ID'];
     }
     
@@ -249,6 +351,12 @@ function validateInput($data) {
     
     if (empty($projectId)) {
         return ['valid' => false, 'error' => 'Invalid project ID'];
+    }
+
+    // Only projects that exist in config.json (no fake projects)
+    if (!in_array($projectId, $knownProjectIds, true)) {
+        error_log("ESP Flash Logger: Unknown project ID rejected");
+        return ['valid' => false, 'error' => 'Unknown project ID'];
     }
     
     // Optional project name for display (max 100 chars)
@@ -407,8 +515,14 @@ if (!checkOrigin($config)) {
     exit;
 }
 
-// 6. Validate input
-$validation = validateInput($data);
+// 6. Validate input (project ID must exist in config.json)
+$knownProjectIds = loadKnownProjectIds($config);
+if ($knownProjectIds === null) {
+    http_response_code(503);
+    echo json_encode(['error' => 'Service unavailable']);
+    exit;
+}
+$validation = validateInput($data, $knownProjectIds);
 if (!$validation['valid']) {
     http_response_code(400);
     echo json_encode(['error' => $validation['error']]);
@@ -433,10 +547,14 @@ if (!checkFileSize($config['errors_file'], $config['max_errors_file_size'])) {
 // ============================================
 // UPDATE COUNTS
 // ============================================
-$counts = [];
-if (file_exists($config['counts_file'])) {
-    $counts = json_decode(file_get_contents($config['counts_file']), true) ?? [];
+// Open and lock: the read, the change and the write happen under one lock
+$countsHandle = openLockedJson($config['counts_file']);
+if ($countsHandle === null) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Failed to save']);
+    exit;
 }
+$counts = $countsHandle['data'];
 
 $projectId = $cleanData['projectId'];
 $projectName = $cleanData['projectName'];
@@ -538,20 +656,18 @@ if ($projectVersionId) {
     }
 }
 
-$countResult = file_put_contents(
-    $config['counts_file'],
-    json_encode($counts, JSON_PRETTY_PRINT),
-    LOCK_EX
-);
+$countResult = writeLockedJson($countsHandle, $counts, JSON_PRETTY_PRINT);
 
 // ============================================
 // LOG ERRORS (if applicable)
 // ============================================
+$errorsHandle = null;
 if (!$cleanData['success'] && $cleanData['error'] && checkFileSize($config['errors_file'], $config['max_errors_file_size'])) {
-    $errors = [];
-    if (file_exists($config['errors_file'])) {
-        $errors = json_decode(file_get_contents($config['errors_file']), true) ?? [];
-    }
+    // Open and lock: the read, the change and the write happen under one lock
+    $errorsHandle = openLockedJson($config['errors_file']);
+}
+if ($errorsHandle !== null) {
+    $errors = $errorsHandle['data'];
     
     if (!isset($errors['entries'])) {
         $errors = [
@@ -608,17 +724,15 @@ if (!$cleanData['success'] && $cleanData['error'] && checkFileSize($config['erro
     $errors['lastUpdated'] = date('c');
     $errors['totalErrors']++;
     
-    file_put_contents(
-        $config['errors_file'],
-        json_encode($errors, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
-        LOCK_EX
-    );
+    if (!writeLockedJson($errorsHandle, $errors, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) {
+        error_log("ESP Flash Logger: Failed to save error entry");
+    }
 }
 
 // ============================================
 // RESPONSE
 // ============================================
-if ($countResult === false) {
+if (!$countResult) {
     http_response_code(500);
     echo json_encode(['error' => 'Failed to save']);
     exit;

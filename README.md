@@ -22,8 +22,10 @@ A modern, browser-based firmware installer for ESP32 devices using the Web Seria
 - **Flash statistics** - Track successful flashes per project
 - **Release notes link** - Clickable version with 📋 icon linking to release notes
 - **Fully customizable** - Branding, colors, footer links via configuration files
-- **Privacy-focused** - All firmware flashing happens locally in your browser
-- **Offline capable** - No external CDN dependencies (ESPTool.js hosted locally)
+- **Write verification** - After each file is written, esptool-js reads back the MD5 of the flash region and the flash fails on a mismatch
+- **Local flashing** - All firmware flashing happens locally in your browser; the firmware files are not sent anywhere
+- **No CDN for flashing** - ESPTool.js is bundled (`js/esptool-bundle.js`), so flashing needs no external script
+- **Ads** - In production, `js/ads.js` loads Google AdSense (skipped on localhost and private networks); see `privacy.html` for the consent and data description
 
 ## 🚀 Quick Start
 
@@ -41,11 +43,7 @@ A modern, browser-based firmware installer for ESP32 devices using the Web Seria
    cd esp3d-webinstaller
    ```
 
-2. **Download ESPTool.js bundle:**
-   ```bash
-   curl -L "https://unpkg.com/esptool-js@0.4.5/bundle.js" -o js/esptool-bundle.js
-   ```
-   Or download manually from [unpkg.com/esptool-js@0.4.5/bundle.js](https://unpkg.com/esptool-js@0.4.5/bundle.js)
+2. **ESPTool.js bundle:** `js/esptool-bundle.js` is in the repository (esptool-js 0.5.7). Nothing to download; see [Updating ESPTool.js](#updating-esptooljs) to change the version.
 
 3. **Add your firmware files:**
    ```
@@ -84,7 +82,9 @@ esp3d-webinstaller/
 │
 ├── js/
 │   ├── script.js           # Main application logic
-│   └── esptool-bundle.js   # ESPTool.js library (download separately)
+│   ├── version.js          # Installer version and build date
+│   ├── ads.js              # Google AdSense loader (production only)
+│   └── esptool-bundle.js   # ESPTool.js library (esptool-js 0.5.7, bundled)
 │
 ├── config.json             # Project/firmware configuration
 ├── page-config.json        # Page branding and settings
@@ -222,7 +222,12 @@ Use this object format to avoid repeating the same path prefix and to define fla
 - `root`: common directory under `firmware/` used for all entries in `files`
 - `meta.flash_mode` / `meta.flash_freq`: passed to esptool-js during write
 - `meta.before` / `meta.after`: connection/reset strategy for `main()` and `after()`
-- `downloadFirmware` (optional but recommended): direct offline binary link for this version; if omitted, UI can derive `firmware/<root>/esp3dfw.bin`
+- `downloadFirmware` (optional but recommended): the file behind the card's download link for this version, for offline or SD-card updates. It can be a single binary (`esp3dfw.bin`, as for the Pibot a12/a13 entries) or a zip (`<BUILD>_<version>.zip`, as for a14: `esp3dfw.bin`, the `.elf` and `ui_resources_kit/`). The link is shown only when the card has a `downloadFirmware`; if the selected version has none, the UI falls back to `firmware/<root>/esp3dfw.bin` (`getProjectDownloadFirmware` in `js/script.js`)
+- `eraseAllNote` (optional): a key of `lang/*.json` (for example `"eraseAllNoteA14"`). When this version is selected, its text is shown under "Erase all flash memory" in the flash options. It only suggests erase-all: the checkbox is never ticked or locked
+- `enabled: false` on a version removes it from the version dropdown and from the card; on a card, the card is still shown but greyed and cannot be selected
+- `hidden: true` on a card removes the card when `config.json` is loaded: it is not shown anywhere and its versions do not appear in the version dropdown. The entry and its files are kept (`log-flash.php` still accepts its ID for old statistics)
+- `downloadSymbols` (optional): the debug symbols package of this version (`<BUILD>_<version>_symbols.zip`, holding the `.elf`). When it is set, the card shows "🧝 Symbols (.elf)" next to the firmware download; the `.elf` is only needed to decode a crash report
+- `releaseNotes` (optional): link opened by the version badge. Use a path relative to the site (`firmware/<root>/releasenotes.html`) so that a local test opens the local file, not the live site
 - Legacy format (`firmware` as object/array/string) is still supported for backward compatibility
 
 #### Version tags and icons (optional)
@@ -787,7 +792,7 @@ The UI timer is fixed at 10 seconds; exact reset/sync timing may vary slightly b
 2. Remove PHP files (not needed):
    ```bash
    rm log-flash.php get-flash-counts.php get-flash-errors.php
-   rm flash-counts.json flash-errors.json
+   rm -f flash-counts.json flash-errors.json   # only if present (not tracked)
    ```
 
 3. Push to GitHub and enable GitHub Pages in repository settings.
@@ -827,7 +832,47 @@ The UI timer is fixed at 10 seconds; exact reset/sync timing may vary slightly b
    ],
    ```
 
-7. Deploy to your PHP-enabled web server.
+7. Deploy to your PHP-enabled web server. `log-flash.php` reads `config.json` from its own folder to know the valid project IDs, so both must be uploaded together. Do **not** upload the files listed in [Files that are never uploaded](#files-that-are-never-uploaded).
+
+### Files that are never uploaded
+
+These files are server-side state or local work files. They are ignored by git (`.gitignore`) and must **not** be copied to the server, because they would overwrite live data or switch the site to maintenance mode:
+
+| File | Why |
+|------|-----|
+| `flash-counts.json`, `flash-errors.json` | Live statistics, written by `log-flash.php` on the server (created there on the first flash if missing). An upload would overwrite them. |
+| `.maintenance.on` | Switches maintenance mode on (see below). Upload it only when you want maintenance. |
+| `repomix-output.xml` | Local code dump for AI tools; would be served publicly. |
+| `maintenance-allow/` | Real addresses for maintenance mode; goes **above** the document root, never inside it (see below). |
+
+`secret_files/` (key and `rate_limits.json`) also stays outside the document root.
+
+### Maintenance mode
+
+Maintenance mode is handled by `.htaccess` (Apache, `mod_rewrite`). While it is on, every visitor is redirected to `maintenance.html`, except the addresses in the allow-list. Static files (`.css`, `.js`, images, `.mp4`, `.php`) are not redirected.
+
+- **Switch on:** upload an empty file named `.maintenance.on` to the document root.
+- **Switch off:** delete `.maintenance.on` from the server.
+
+**Allow-list (addresses that still see the site).** The addresses are not in `.htaccess` or anywhere in the repository (it is public). On the server:
+
+```
+/home/<user>/
+├── maintenance-allow/       <- ONE level above the document root, chmod 711
+│   └── 192.0.2.10           <- one EMPTY file per allowed address, named after it
+├── secret_files/
+└── <document root>/
+    ├── .htaccess
+    └── .maintenance.on      <- only while maintenance is on
+```
+
+- Format: one empty file per address. The file name is the address exactly as Apache sees it (`REMOTE_ADDR`): IPv4 dotted form (`192.0.2.10`), or IPv6 in compressed lowercase form (`2001:db8::1`). No other content is read.
+- `.htaccess` tests `%{DOCUMENT_ROOT}/../maintenance-allow/%{REMOTE_ADDR}` with `-f`, the same file test it uses for `.maintenance.on`, so it needs no `Include`, `SetEnv` or PHP.
+- The folder needs the execute bit for the web server user (`chmod 711`); it does not need to be readable or listable.
+- `myip.php` shows the address the server sees for you (`.php` is not redirected during maintenance).
+- Template: `maintenance-allow.example/` in the repository (documentation address `192.0.2.10`). A local `maintenance-allow/` folder at the repository root is ignored by git; upload its files to the server folder above.
+- IPv6 file names contain `:`, which Windows cannot store, so create IPv6 entries directly on the server (`touch '../maintenance-allow/2001:db8::1'`).
+- A `maintenance-allow/` folder uploaded inside the document root by mistake is answered with 404 by `.htaccess`, but it does not work there: move it one level up.
 
 ## 🔒 Security (PHP Server)
 
@@ -839,7 +884,9 @@ When running with `analytics: true`, the following security measures are impleme
 | **Rate Limiting** | Max 10 requests/minute, 50 requests/hour per IP |
 | **Input Validation** | Sanitizes all input, limits string lengths |
 | **File Size Limits** | Counts: 1MB max, Errors: 5MB max |
-| **Origin Check** | Validates Referer/Origin header |
+| **Origin Check** | Requires a Referer or Origin header from an allowed host; a request with neither is rejected |
+| **Known Projects** | Only `projectId` values that exist in `config.json` (plus `browser_check` and `unknown`, sent by the installer itself) are counted |
+| **File Locking** | `flash-counts.json`, `flash-errors.json` and `rate_limits.json` are read, changed and written under one exclusive `flock`, so simultaneous flashes do not lose counts |
 | **Honeypot** | Detects bot submissions |
 | **Payload Limit** | Max 10KB per request |
 
@@ -923,6 +970,43 @@ python -m http.server 8000
 ```
 
 Note: PHP server is required for logging functionality.
+
+### Importing a firmware release (`tools/import_release.py`)
+
+Imports the builds of an ESP3D-X `installer/` folder into `firmware/<BUILD>/<version>/` and updates `config.json`. Python 3.9+, standard library only. **The default is a dry run**: it prints what would change and writes nothing. Add `--write` to apply.
+
+```bash
+# 1. Dry run: what would change
+python tools/import_release.py \
+  --installer ../Luc-Pibot-cnc-pendant-firmware/installer \
+  --version 2.0.0a14 \
+  --release-notes path/to/releasenotes.html \
+  --date 2026/12/20
+
+# 2. Same command with --write to apply it
+# 3. Link check only (every local file referenced in config.json exists)
+python tools/import_release.py --check-only
+# 4. After the upload: the same check against https://webinstaller.esp3d.io/ (HTTP HEAD only)
+python tools/import_release.py --check-only --live
+```
+
+Which builds: every build that already has a version entry whose `firmware.root` is `<BUILD>/<version>` in `config.json`, plus any `--build <BUILD>` (repeatable). Other folders of `installer/` are listed as skipped. A new card is still added to `config.json` by hand.
+
+For each build the script:
+
+1. **Checks** `installer/<BUILD>/`: every file of `<BUILD>.json` exists; each file fits the partition that starts at its offset, read from the build's `partitions_*.bin` (bootloader: space before the partition table; partition table: 3 KB); files do not overlap; `esp3dfw.bin` equals the app binary. A file that is too big is an error, and the script exits with code 1.
+2. **Copies** the files of `<BUILD>.json` and `<BUILD>.json` itself (7 files for the Pibot pendant). Identical files are not copied again.
+3. **Makes** two archives:
+   - `<BUILD>_<version>.zip` (the card's "Firmware" download), with `esp3dfw.bin`, the ready `ui_resources_<…>.bin` and `ui_resources_kit/` (`ZIP_CONTENT`);
+   - `<BUILD>_<version>_symbols.zip` (the card's "🧝 Symbols (.elf)" download), with the `.elf` only (`SYMBOLS_ZIP_CONTENT`).
+
+   Change those lists at the top of the script to change the content.
+4. **Copies** `--release-notes` as `releasenotes.html` (optional; without it the existing file is kept).
+5. **Updates `config.json`**: the `files` list and offsets of the version entry, taken from `<BUILD>.json`, its `downloadSymbols` path (added after `downloadFirmware` if missing), and, with `--date YYYY/MM/DD`, the date at the end of the card's `badge.en`/`badge.fr`. Nothing else is changed (`active`, `versionTag`, release notes URLs, other cards and versions). The file is edited as text, so its layout is kept, and the result is parsed again and compared with the intended change before it is written. Differences in `meta` (chip, flash mode…) are only reported.
+   - **New release (`--new-version`, needed from a15):** a card that has the build but no entry for `--version` first gets one, copied from its newest entry with the version string replaced. Per-release keys (`active`, `versionTag`, `eraseAllNote`, `enabled`, `downloadSymbols`) are not copied; `--erase-all-note <lang key>` sets `eraseAllNote` on the new entries. The new entry becomes the only `active` one, tagged `"new"`; older entries get `active: false`, no tag and `enabled: false` (no rollback, U30); the card's `downloadFirmware` points to the new zip. Builds without a visible card (grbl, other boards) are skipped: add a card by hand first.
+6. **Link check**: every file referenced in `config.json` (firmware files, `downloadFirmware`, `downloadSymbols`, release notes given as relative paths or under `https://webinstaller.esp3d.io/`, images) exists under the root. With `--live`, the same paths are checked on the live site with HTTP HEAD requests. Nothing is uploaded.
+
+`--root <folder>` runs everything on another copy of the site (default: this repository), for example to test `--write` on a copy first. `*.bin` files are ignored by git (`.gitignore`), so they must still be uploaded by hand.
 
 ### Updating ESPTool.js
 

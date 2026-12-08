@@ -202,9 +202,13 @@ a[id] {
     <div class="container">
 <h1>Pibot CNC Pendant Firmware</h1>
 <h2>v2.0.0a14 - Public Alpha</h2>
-<p><em>2026-05-12 to 2026-11-08</em></p>
-<p>grblHAL support on the PiBot pendant is finished next to FluidNC, and all UI resources (icons, fonts, colors, languages, sounds) move to a dedicated partition that users can customize. This release also adds inch/mm support, handwheel jog and a hardened G-code host.</p>
-<p>These notes are the ESP3D-X v2.0.0a14 notes without the parts that do not apply to the PiBot pendant (other boards, web services, authentication, USB CDC).</p>
+<p><em>2026-05-12 to 2026-12-08</em></p>
+<p><strong>Warning there are breaking changes:</strong></p>
+<ul>
+<li>The flash layout changed (new ui_resources partition, factory app moved): do a full flash with the web installer, an SD-card firmware update is not enough.</li>
+<li>A ui_resources.bin only works with the firmware variant and version of its kit.</li>
+</ul>
+<p>grblHAL support on the PiBot pendant is now finished, next to FluidNC. All UI resources (icons, fonts, colors, languages, sounds) move to a dedicated partition that users can customize. This release also adds inch/mm and rotary axis support, handwheel jog and a hardened G-code host.</p>
 <table>
 <thead>
 <tr>
@@ -228,57 +232,141 @@ a[id] {
 </table>
 <h2>📋 Table of Contents</h2>
 <ul>
+<li><a href="#upgrade-notes">⚠️ Upgrade Notes</a></li>
 <li><a href="#new-features">🚀 New Features</a></li>
 <li><a href="#improvements">💪 Improvements</a></li>
+<li><a href="#changes">🔄 Changes in Behaviour</a></li>
 <li><a href="#bug-fixes">🐛 Bug Fixes</a></li>
 <li><a href="#for-developers">🛠️ For Developers</a></li>
-<li><a href="#upgrade-notes">⚠️ Upgrade Notes</a></li>
-</ul>
-<p><a id="new-features"></a></p>
-<h2>🚀 New Features</h2>
-<ul>
-<li><strong>grblHAL support</strong>, started in a13, is finished: tool change, files, macros.</li>
-<li><strong>Customizable UI resources</strong>: icons, fonts, theme colors (4 themes, 26 color tokens), language packs and UI sounds are stored in a <code>ui_resources</code> partition. They can be replaced from the SD card (<code>ui_resources.bin</code>, <code>esp3dtheme.ini</code>, <code>esp3dsound.ini</code>, <code>ui_*.lng</code>, single patches) with the <strong>customization kit</strong> shipped with each firmware variant, or with the new <strong>UI Studio</strong> tool. The kit is self-contained and independent of the source code (no repository, no build environment needed): the default resources of the variant (icons, fonts, colors, sounds, language packs), the Python tools to build <code>ui_resources.bin</code> or single patches, and its documentation (README with the variant's image and font list).</li>
-<li><strong>Inch / mm</strong>: work unit (G20/G21) and report unit (<code>$13</code> / <code>report_inches</code>) handled everywhere; jog step and feed rate lists and probe parameters have one set per unit; unit shown next to positions; new GC State screen to change the coordinate system and the unit.</li>
-<li><strong>Status screen</strong>: work coordinate system selection (G54–G59) and unit change (work unit and report unit together) from the new GC State screen, opened by the G5X / G2X button of the G-code status view.</li>
-<li><strong>Jog</strong>: handwheel jog with adjustable sensitivity, manual (Custom) step and feed rate, WCS button, Zero in the active WCS (<code>G10 L20 P0</code>), Stop Jog / Stop Home button.</li>
-<li><strong>Enter manually</strong> in the WiFi, server and Bluetooth scans: hidden or inactive SSID, server without mDNS (address, then port) or Bluetooth host address, saved then connected like an entry selected in the list; new <strong>BT Host Address</strong> entry in the settings list.</li>
-<li><strong>mDNS device info</strong>: <code>_device-info._tcp</code> service (WiFi variants).</li>
-</ul>
-<p><a id="improvements"></a></p>
-<h2>💪 Improvements</h2>
-<ul>
-<li><strong>G-code streaming</strong>: flow control by planner / RX buffer, keepalive and watchdog, purge and soft reset on controller restart, "reset before resume" after a cancelled probe or tool change.</li>
-<li><strong>Data overflow control</strong>: low-memory admission of incoming lines, detection of UART receive overflows (a broken line is dropped instead of reaching the CNC truncated), complete UART writes, per-source purge on a local buffer overflow, lost / unsent line detection with a notice, and an <strong>Input overflow</strong> alert with Recover when commands were lost.</li>
-<li><strong>Probe and tool change</strong>: whole-sequence timeout, user feed rate for retract, unit restore after probe, FluidNC tool changer detection (<code>$CD</code>).</li>
-<li><strong>Connection</strong>: CNC link status separated from the WiFi, server scan keeps the saved server, output change always applied by a restart.</li>
-<li><strong>Clearer icons</strong>: the spindle and coolant commands M3, M4, M5, M7, M8, M9 now have dedicated icons on the Status screen, and the status query button of the Firmware Status screen has its own icon (circular arrows with a <code>?</code>) instead of the generic refresh icon.</li>
-<li><strong>UI</strong>: LVGL 9.6, centered OK on the circular menu, better status, firmware status and file screens.</li>
-</ul>
-<p><a id="bug-fixes"></a></p>
-<h2>🐛 Bug Fixes</h2>
-<ul>
-<li>White halo on the screen edges at startup, fading after a few minutes: the display driver (ILI9341) no longer overrides the panel's factory VCOM calibration.</li>
-<li>Crash caused by concurrent use of <code>snprintf</code> and the translation service; translated strings with wrong placeholders now fall back to English.</li>
-<li>FluidNC: "no SD card" messages (<code>sdmmc_card_init failed</code>, <code>Failed to mount device</code>, <code>SD Card is inaccessible</code>) were reported as firmware errors; they are now ignored (no ERROR state, no message history entry).</li>
-<li>Probe flow stuck when the firmware was already idle; pause command not working; position display not refreshed after jogging.</li>
-<li>SD file listing losing lines on long listings; IP settings not read correctly; WiFi SSID / password copies.</li>
-<li>Wrong delays (sub-tick waits) in several places; many small fixes from the July and October code audits.</li>
-</ul>
-<p><a id="for-developers"></a></p>
-<h2>🛠️ For Developers</h2>
-<ul>
-<li><strong>Build</strong>: <code>build_mgr.py</code> / <code>flash_mgr.py</code> wizards with back and summary, <code>--clean_first</code>, installer names with log level, feature tags, ui_resources build trailer (variant + version).</li>
-<li><strong>Log backends</strong> (development builds, <code>ESP3D_LOG_BACKEND</code> in <code>cmake/dev_tools.cmake</code>, or <code>-DESP3D_LOG_BACKEND=N</code>): besides the serial console, logs can go to the SD card (<code>/esp3dlog.txt</code>, non-blocking, rotated at 1 MB, keeps the boot) or to telnet (observer build: the WiFi CNC link is disabled, so use it with a serial CNC link). Log hooks let modules observe log calls (pendant error history).</li>
-<li><strong>Code</strong>: sound API (<code>esp3d_sound</code>), <code>ESP3DValues</code> stream values, English-only sources, GPL-3.0-or-later license.</li>
-<li><strong>Correction to the a13 notes — I2C</strong>: the I2C driver API migration announced in a13 ("New I2C Driver Architecture", touch controller ft6336u "updated to use new I2C infrastructure") was <strong>not</strong> done: the shared bus helper and the PiBot touch driver (<code>touch_ft6336u</code>) still use the legacy <code>driver/i2c.h</code> API. The migration is planned for a15.</li>
-<li><strong>Documentation</strong>: codewiki (repository and esp3d.io), user documentation and PDF updated for a14.</li>
 </ul>
 <p><a id="upgrade-notes"></a></p>
 <h2>⚠️ Upgrade Notes</h2>
 <ul>
-<li>The flash layout changed (new <code>ui_resources</code> partition, factory app moved): do a <strong>full flash</strong> with the web installer, an SD-card firmware update is not enough.</li>
-<li>A <code>ui_resources.bin</code> only works with the firmware variant and version of its kit.</li>
+<li><strong>Erase all flash is suggested, not required.</strong> Alpha versions can change without a migration path between them.</li>
+<li>If you flash without it, the settings saved by the earlier version stay in place (WiFi, CNC connection, Bluetooth pairing, jog lists, …).</li>
+<li>On <strong>4 MB</strong> boards, the macro list and the files stored in the internal flash are lost anyway, because that area moved.</li>
+<li>With it, the pendant starts clean. This is recommended if the pendant misbehaves after flashing, but you must set all settings again.</li>
+<li><strong>Bluetooth:</strong> the former single Bluetooth build is replaced by two builds. Choose the one that matches your CNC's Bluetooth module:</li>
+<li><strong>Bluetooth Serial</strong> for classic SPP modules;</li>
+<li><strong>Bluetooth BLE</strong> for BLE modules.</li>
+<li><strong>Theme:</strong> some themes were removed. If the saved theme no longer exists, the first theme is used.</li>
+</ul>
+<p><a id="new-features"></a></p>
+<h2>🚀 New Features</h2>
+<ul>
+<li><strong>grblHAL support</strong>, started in a13, is finished:</li>
+<li>tool change: <code>$341</code> is read before each <code>M6</code>, with guidance for each tool change mode;</li>
+<li>files and macros;</li>
+<li><strong>automatic MPG token</strong>: the pendant releases control after 30 s without use, takes it back as soon as you touch it, and shows an alert if MPG mode is disabled on the controller.</li>
+<li><strong>Customizable UI resources.</strong></li>
+<li>Icons, fonts, theme colors (4 themes, 26 color tokens), language packs and UI sounds are stored in a <code>ui_resources</code> partition.</li>
+<li>You can replace them from the SD card (<code>ui_resources.bin</code>, <code>esp3dtheme.ini</code>, <code>esp3dsound.ini</code>, <code>ui_*.lng</code>, single patches).</li>
+<li>Use the <strong>customization kit</strong> shipped with each firmware variant, or the new <strong>UI Studio</strong> tool.</li>
+<li>The kit is self-contained: no repository and no build environment needed. It holds the variant's default resources, the Python tools that build <code>ui_resources.bin</code> or single patches, and a README.</li>
+<li><strong>Inch / mm.</strong></li>
+<li>The work unit (G20/G21) and the report unit (<code>$13</code> / <code>report_inches</code>) are handled everywhere.</li>
+<li>Jog step and feed rate lists, and probe parameters, have one set per unit.</li>
+<li>The unit is shown next to positions.</li>
+<li><strong>Rotary axes:</strong></li>
+<li>values are shown in degrees on the jog screen, in the settings editors and in the positions;</li>
+<li>grblHAL rotary axes come from <code>$376</code>;</li>
+<li>axis letters come from the controller.</li>
+<li><strong>Status screen:</strong> the new GC State screen selects the work coordinate system (G54–G59) and changes the unit. Open it with the G5X / G2X button of the G-code status view.</li>
+<li><strong>Jog:</strong></li>
+<li>handwheel jog with adjustable sensitivity;</li>
+<li>manual (Custom) step and feed rate;</li>
+<li>WCS button;</li>
+<li>Zero in the active WCS (<code>G10 L20 P0</code>);</li>
+<li>Stop Jog / Stop Home button.</li>
+<li><strong>Enter manually</strong> in the WiFi, server and Bluetooth scans:</li>
+<li>you can type a hidden or inactive SSID, a server without mDNS (address, then port), or a Bluetooth host address;</li>
+<li>the entry is saved, then connected, like one selected in the list;</li>
+<li>the settings list has a new <strong>BT Host Address</strong> entry.</li>
+<li><strong>WiFi builds:</strong></li>
+<li>optional STA fallback retry (<code>sta_fallback_retry</code>, <code>[ESP109]</code>, off by default): when the pendant has fallen back to its setup access point, it looks for your WiFi network every 2 minutes and reconnects when the network is back;</li>
+<li>mDNS <code>_device-info._tcp</code> service.</li>
+</ul>
+<p><a id="improvements"></a></p>
+<h2>💪 Improvements</h2>
+<ul>
+<li><strong>G-code streaming:</strong></li>
+<li>flow control by planner / RX buffer;</li>
+<li>keepalive and watchdog;</li>
+<li>purge and soft reset when the controller restarts;</li>
+<li>"reset before resume" after a cancelled probe or tool change.</li>
+<li><strong>Data overflow control:</strong></li>
+<li>low-memory admission of incoming lines;</li>
+<li>UART receive overflows are detected: a broken line is dropped instead of reaching the CNC truncated;</li>
+<li>UART writes are complete;</li>
+<li>per-source purge on a local buffer overflow;</li>
+<li>lost or unsent lines are detected, with a notice;</li>
+<li>an <strong>Input overflow</strong> alert, with Recover, when commands were lost.</li>
+<li><strong>Probe and tool change:</strong></li>
+<li>whole-sequence timeout;</li>
+<li>your feed rate is used for retract;</li>
+<li>the unit is restored after probing;</li>
+<li>FluidNC tool changer detection (<code>$CD</code>);</li>
+<li>a probe alarm is no longer treated as a controller reset: the saved state is restored after <code>$X</code>.</li>
+<li><strong>Connection:</strong></li>
+<li>the CNC link status is separate from the WiFi status;</li>
+<li>the server scan keeps the saved server;</li>
+<li>an output change is always applied by a restart.</li>
+<li><strong>Clearer icons:</strong></li>
+<li>M3, M4, M5, M7, M8 and M9 have their own icons on the Status screen;</li>
+<li>the status query button of the Firmware Status screen has its own icon.</li>
+<li><strong>UI:</strong></li>
+<li>LVGL 9.6;</li>
+<li>centered OK on the circular menu;</li>
+<li>better status, firmware status and file screens;</li>
+<li>an unexpected reboot (brownout, crash, watchdog) is shown in the message history.</li>
+</ul>
+<p><a id="changes"></a></p>
+<h2>🔄 Changes in Behaviour</h2>
+<ul>
+<li><strong>grblHAL:</strong> if the controller's status report has no buffer state, the pendant sets <code>$10=4098</code> once per connection (work position, buffer state, reports during homing). This changes a controller setting.</li>
+<li><strong><code>[ESP104]</code> / <code>[ESP110]</code>:</strong> the setup access point mode is now called <code>WIFI-SETUP</code>. <code>CONFIG</code> is no longer accepted.</li>
+</ul>
+<p><a id="bug-fixes"></a></p>
+<h2>🐛 Bug Fixes</h2>
+<ul>
+<li><strong>IP addresses read as <code>0.0.0.0</code>:</strong> the setup access point gave no address (DHCP failed), and static IP settings were lost.</li>
+<li><strong>White halo on the screen edges at startup</strong>, fading after a few minutes: the display driver (ILI9341) no longer overrides the panel's factory VCOM calibration.</li>
+<li><strong>Crash</strong> caused by concurrent use of <code>snprintf</code> and the translation service. Translated strings with wrong placeholders now fall back to English.</li>
+<li><strong>FluidNC "no SD card" messages reported as firmware errors:</strong> <code>sdmmc_card_init failed</code>, <code>Failed to mount device</code> and <code>SD Card is inaccessible</code> are now ignored (no ERROR state, no message history entry).</li>
+<li><strong>Probe and jog:</strong></li>
+<li>the probe flow got stuck when the firmware was already idle;</li>
+<li><code>$G</code> is now sent after every alarm;</li>
+<li>G90 is restored when the modal state was unknown;</li>
+<li>the pause command did not work;</li>
+<li>the position display was not refreshed after jogging.</li>
+<li><strong>SD and settings:</strong></li>
+<li>SD file listings lost lines on long listings;</li>
+<li>IP settings were not read correctly;</li>
+<li>WiFi SSID and password copies were wrong.</li>
+<li><strong>Other:</strong> wrong delays (sub-tick waits) in several places, and many small fixes from the July and October code audits.</li>
+</ul>
+<p><a id="for-developers"></a></p>
+<h2>🛠️ For Developers</h2>
+<ul>
+<li><strong>Build:</strong></li>
+<li><code>build_mgr.py</code> / <code>flash_mgr.py</code> wizards with back and summary, and <code>--clean_first</code>;</li>
+<li>installer names with the log level, and feature tags;</li>
+<li>ui_resources build trailer (variant + version);</li>
+<li>web installer release scripts.</li>
+<li><strong>Log backends</strong> (development builds; <code>ESP3D_LOG_BACKEND</code> in <code>cmake/dev_tools.cmake</code>, or <code>-DESP3D_LOG_BACKEND=N</code>):</li>
+<li>besides the serial console, logs can go to the SD card (<code>/esp3dlog.txt</code>, non-blocking, rotated at 1 MB, keeps the boot);</li>
+<li>or to telnet, in an observer build: the WiFi CNC link is then disabled, so use it with a serial CNC link;</li>
+<li>log hooks let modules observe log calls (pendant error history).</li>
+<li><strong>Code:</strong></li>
+<li>sound API (<code>esp3d_sound</code>);</li>
+<li><code>ESP3DValues</code> stream values;</li>
+<li>English-only sources;</li>
+<li>GPL-3.0-or-later license.</li>
+<li><strong>Correction to the a13 notes (I2C):</strong></li>
+<li>the a13 notes announced an I2C driver API migration ("New I2C Driver Architecture"; the ft6336u touch controller "updated to use new I2C infrastructure");</li>
+<li>it was <strong>not</strong> done: the shared bus helper and the PiBot touch driver (<code>touch_ft6336u</code>) still use the legacy <code>driver/i2c.h</code> API;</li>
+<li>the migration is planned for a15.</li>
+<li><strong>Documentation:</strong> codewiki (repository and esp3d.io), user documentation and PDF updated for a14.</li>
 </ul>
 <hr />
 <p><em>Release notes — Pibot CNC Pendant v2.0.0a14</em></p>

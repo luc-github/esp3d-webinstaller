@@ -4,41 +4,18 @@
     {
       "id": "btpendantfluidnc8bt",
       "name": "Firmware for\nPibot CNC pendant V4.0",
-      "enabled": true,
+      "enabled": false,
+      "hidden": true,
       "description": {
         "en": "Control your FluidNC CNC using bluetooth or serial connection.\\nProfessional wireless pendant with jog control, feed rate override, and real-time status display.",
         "fr": "Contrôlez votre CNC FluidNC avec bluetooth ou connection série. Commande déportée sans fil professionnel avec contrôle de jog, override de vitesse et affichage temps réel."
       },
       "versions": [
         {
-          "id": "2.0.0a12",
-          "version": "2.0.0a12",
-          "active": false,
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_fluidnc/2.0.0a12/releasenotes.html",
-          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_fluidnc/2.0.0a12/esp3dfw.bin",
-          "firmware": {
-            "meta": {
-              "chip": "esp32",
-              "flash_mode": "dio",
-              "flash_freq": "80m",
-              "before": "default_reset",
-              "after": "hard_reset"
-            },
-            "root": "ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_fluidnc/2.0.0a12",
-            "files": [
-              { "file": "bootloader_8MB.bin", "offset": "0x1000" },
-              { "file": "partitions_8mb.bin", "offset": "0xC000" },
-              { "file": "ota_data_initial_8MB.bin", "offset": "0x10000" },
-              { "file": "firmware_8MB_bt_fluidnc.bin", "offset": "0x20000" },
-              { "file": "factory_8MB.bin", "offset": "0x770000" }
-            ]
-          }
-        },
-        {
           "id": "2.0.0a13",
           "version": "2.0.0a13",
           "active": true,
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_fluidnc/2.0.0a13/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_fluidnc/2.0.0a13/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_fluidnc/2.0.0a13/esp3dfw.bin",
           "firmware": {
             "meta": {
@@ -82,34 +59,11 @@
       },
       "versions": [
         {
-          "id": "2.0.0a12",
-          "version": "2.0.0a12",
-          "active": false,
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a12/releasenotes.html",
-          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a12/esp3dfw.bin",
-          "firmware": {
-            "meta": {
-              "chip": "esp32",
-              "flash_mode": "dio",
-              "flash_freq": "80m",
-              "before": "default_reset",
-              "after": "hard_reset"
-            },
-            "root": "ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a12",
-            "files": [
-              { "file": "bootloader_8MB.bin", "offset": "0x1000" },
-              { "file": "partitions_8mb.bin", "offset": "0xC000" },
-              { "file": "ota_data_initial_8MB.bin", "offset": "0x10000" },
-              { "file": "firmware_8MB_wifi_fluidnc.bin", "offset": "0x20000" },
-              { "file": "factory_8MB.bin", "offset": "0x770000" }
-            ]
-          }
-        },
-        {
           "id": "2.0.0a13",
           "version": "2.0.0a13",
+          "enabled": false,
           "active": false,
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a13/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a13/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a13/esp3dfw.bin",
           "firmware": {
             "meta": {
@@ -132,9 +86,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc_2.0.0a14.zip",
           "firmware": {
             "meta": {
@@ -181,9 +136,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_fluidnc/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_fluidnc/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_fluidnc_2.0.0a14.zip",
           "firmware": {
             "meta": {
@@ -230,9 +186,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_fluidnc/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_fluidnc/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_fluidnc_2.0.0a14.zip",
           "firmware": {
             "meta": {
@@ -279,9 +236,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_fluidnc/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_fluidnc/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_fluidnc_2.0.0a14.zip",
           "firmware": {
             "meta": {
@@ -319,41 +277,18 @@
     {
       "id": "btpendantfluidnc4bt",
       "name": "Firmware for\nPibot CNC pendant V4.0",
-      "enabled": true,
+      "enabled": false,
+      "hidden": true,
       "description": {
         "en": "Control your FluidNC CNC using bluetooth or serial connection.\\nProfessional wireless pendant with jog control, feed rate override, and real-time status display.",
         "fr": "Contrôlez votre CNC FluidNC avec bluetooth ou connection série. Pendentif sans fil professionnel avec contrôle jog, override vitesse et affichage temps réel."
       },
       "versions": [
         {
-          "id": "2.0.0a12",
-          "version": "2.0.0a12",
-          "active": false,
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_fluidnc/2.0.0a12/releasenotes.html",
-          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_fluidnc/2.0.0a12/esp3dfw.bin",
-          "firmware": {
-            "meta": {
-              "chip": "esp32",
-              "flash_mode": "dio",
-              "flash_freq": "80m",
-              "before": "default_reset",
-              "after": "hard_reset"
-            },
-            "root": "ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_fluidnc/2.0.0a12",
-            "files": [
-              { "file": "bootloader_4MB.bin", "offset": "0x1000" },
-              { "file": "partitions_4mb.bin", "offset": "0xC000" },
-              { "file": "ota_data_initial_4MB.bin", "offset": "0x10000" },
-              { "file": "firmware_4MB_bt_fluidnc.bin", "offset": "0x20000" },
-              { "file": "factory_4MB.bin", "offset": "0x3B0000" }
-            ]
-          }
-        },
-        {
           "id": "2.0.0a13",
           "version": "2.0.0a13",
           "active": true,
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_fluidnc/2.0.0a13/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_fluidnc/2.0.0a13/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_fluidnc/2.0.0a13/esp3dfw.bin",
           "firmware": {
             "meta": {
@@ -384,7 +319,7 @@
       "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_fluidnc/2.0.0a13/esp3dfw.bin",
       "badge": {
         "en": "Ver 4MB Bluetooth 2026/05/03",
-        "fr": "Ver 4MB WBluetoothifi 2026/05/03"
+        "fr": "Ver 4MB Bluetooth 2026/05/03"
       }
     },
         {
@@ -397,34 +332,11 @@
       },
       "versions": [
         {
-          "id": "2.0.0a12",
-          "version": "2.0.0a12",
-          "active": false,
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a12/releasenotes.html",
-          "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a12/esp3dfw.bin",
-          "firmware": {
-            "meta": {
-              "chip": "esp32",
-              "flash_mode": "dio",
-              "flash_freq": "80m",
-              "before": "default_reset",
-              "after": "hard_reset"
-            },
-            "root": "ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a12",
-            "files": [
-              { "file": "bootloader_4MB.bin", "offset": "0x1000" },
-              { "file": "partitions_4mb.bin", "offset": "0xC000" },
-              { "file": "ota_data_initial_4MB.bin", "offset": "0x10000" },
-              { "file": "firmware_4MB_wifi_fluidnc.bin", "offset": "0x20000" },
-              { "file": "factory_4MB.bin", "offset": "0x3B0000" }
-            ]
-          }
-        },
-        {
           "id": "2.0.0a13",
           "version": "2.0.0a13",
+          "enabled": false,
           "active": false,
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a13/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a13/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a13/esp3dfw.bin",
           "firmware": {
             "meta": {
@@ -447,9 +359,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_wifi_fluidnc_2.0.0a14.zip",
           "firmware": {
             "meta": {
@@ -496,9 +409,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_serial_fluidnc/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_serial_fluidnc/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_serial_fluidnc_2.0.0a14.zip",
           "firmware": {
             "meta": {
@@ -545,9 +459,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_serial_fluidnc/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_serial_fluidnc/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_serial_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_serial_fluidnc_2.0.0a14.zip",
           "firmware": {
             "meta": {
@@ -594,9 +509,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_ble_fluidnc/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_ble_fluidnc/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_ble_fluidnc/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_4MB_bt_ble_fluidnc_2.0.0a14.zip",
           "firmware": {
             "meta": {
@@ -643,9 +559,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_grblhal/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_grblhal/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_serial_grblhal_2.0.0a14.zip",
           "firmware": {
             "meta": {
@@ -692,9 +609,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_grblhal/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_grblhal/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_grblhal_2.0.0a14.zip",
           "firmware": {
             "meta": {
@@ -741,9 +659,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_grblhal/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_grblhal/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_serial_grblhal_2.0.0a14.zip",
           "firmware": {
             "meta": {
@@ -790,9 +709,10 @@
         {
           "id": "2.0.0a14",
           "version": "2.0.0a14",
+          "eraseAllNote": "eraseAllNoteA14",
           "active": true,
           "versionTag": "new",
-          "releaseNotes": "https://webinstaller.esp3d.io/firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_grblhal/2.0.0a14/releasenotes.html",
+          "releaseNotes": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_grblhal/2.0.0a14/releasenotes.html",
           "downloadFirmware": "firmware/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_grblhal/2.0.0a14/ESP32_PIBOT_CNC_PENDANT_V1_8MB_bt_ble_grblhal_2.0.0a14.zip",
           "firmware": {
             "meta": {

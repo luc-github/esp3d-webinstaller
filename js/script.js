@@ -844,6 +844,27 @@ function getProjectDownloadFirmware(project) {
     return project?.downloadFirmware || '';
 }
 
+// U35: debug symbols package (.elf) of the selected version, if config.json gives one.
+function getProjectDownloadSymbols(project) {
+    const currentVersion = getCurrentProjectVersion(project);
+    return currentVersion?.downloadSymbols || '';
+}
+
+// U17: a version can suggest "Erase all flash memory" without ticking it.
+// config.json versions[].eraseAllNote holds the lang key of the text (e.g. "eraseAllNoteA14").
+function updateEraseAllNote() {
+    const noteEl = document.getElementById('eraseAllNote');
+    if (!noteEl) return;
+    const key = selectedProjectVersion?.eraseAllNote;
+    if (typeof key === 'string' && key) {
+        noteEl.textContent = translate(key);
+        noteEl.hidden = false;
+    } else {
+        noteEl.textContent = '';
+        noteEl.hidden = true;
+    }
+}
+
 function inferLegacyVersionId(projectId) {
     const legacyMap = {
         btpendantfluidnc8bt: '2.0.0a12',
@@ -932,6 +953,17 @@ function refreshProjectVersionInCarousel(projectIndex) {
                 downloadLink.style.display = '';
             } else {
                 downloadLink.style.display = 'none';
+            }
+        }
+
+        const symbolsLink = card.querySelector('.firmware-symbols-link');
+        if (symbolsLink) {
+            const symbolsHref = getProjectDownloadSymbols(project);
+            if (symbolsHref) {
+                symbolsLink.href = symbolsHref;
+                symbolsLink.style.display = '';
+            } else {
+                symbolsLink.style.display = 'none';
             }
         }
     });
@@ -1242,6 +1274,7 @@ function applyFirmwareCatalogVersionChoice(versionId) {
     preferredVersionId = versionId || null;
     if (selectedProject) {
         selectedProjectVersion = getCurrentProjectVersion(selectedProject) || getActiveProjectVersion(selectedProject);
+        updateEraseAllNote();
     }
     initCarousel();
     loadFlashCounts();
@@ -1880,6 +1913,9 @@ async function loadConfig() {
         if (!config || !config.projects || !Array.isArray(config.projects)) {
             throw new Error('config.json: invalid format (missing projects array)');
         }
+        // U16/U30: a card with "hidden": true is dropped here, so no carousel, grid,
+        // version dropdown or link ever sees it ("enabled": false only greys a card out).
+        config.projects = config.projects.filter(project => project && project.hidden !== true);
         applyProjectVersionDefaults();
         allProjects = config.projects;
         updateFirmwareVersionSelector();
@@ -2142,6 +2178,42 @@ async function startFlash() {
     if (monitorBtn) monitorBtn.style.display = 'block';
 }
 
+// MD5 (RFC 1321) of a binary string (one char per byte), lowercase hex.
+// Passed to esptool-js writeFlash as calculateMD5Hash: esptool-js then reads
+// the MD5 of each written region back from the chip and fails on a mismatch.
+function md5BinaryString(str) {
+    const n = str.length;
+    const words = new Uint32Array((((n + 8) >>> 6) + 1) * 16);
+    for (let i = 0; i < n; i++) words[i >>> 2] |= (str.charCodeAt(i) & 0xff) << ((i % 4) * 8);
+    words[n >>> 2] |= 0x80 << ((n % 4) * 8);
+    words[words.length - 2] = (n * 8) >>> 0;
+    words[words.length - 1] = Math.floor(n / 0x20000000);
+    const S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+    const K = new Uint32Array(64);
+    for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 0x100000000);
+    let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+    for (let off = 0; off < words.length; off += 16) {
+        let a = a0, b = b0, c = c0, d = d0;
+        for (let i = 0; i < 64; i++) {
+            let f, g;
+            if (i < 16) { f = (b & c) | (~b & d); g = i; }
+            else if (i < 32) { f = (d & b) | (~d & c); g = (5 * i + 1) % 16; }
+            else if (i < 48) { f = b ^ c ^ d; g = (3 * i + 5) % 16; }
+            else { f = c ^ (b | ~d); g = (7 * i) % 16; }
+            const s = S[(i >>> 4) * 4 + (i % 4)];
+            const x = (a + f + K[i] + words[off + g]) | 0;
+            a = d; d = c; c = b;
+            b = (b + ((x << s) | (x >>> (32 - s)))) | 0;
+        }
+        a0 = (a0 + a) | 0; b0 = (b0 + b) | 0; c0 = (c0 + c) | 0; d0 = (d0 + d) | 0;
+    }
+    let hex = '';
+    for (const v of [a0, b0, c0, d0]) {
+        for (let j = 0; j < 4; j++) hex += ((v >>> (j * 8)) & 0xff).toString(16).padStart(2, '0');
+    }
+    return hex;
+}
+
 // ESPLoader.js flash implementation
 async function flashESP32() {
     showProgress();
@@ -2286,6 +2358,7 @@ async function flashESP32() {
                 flashFreq: firmwareMeta.flash_freq || "keep",
                 eraseAll: eraseAll,  // Use checkbox value
                 compress: true,
+                calculateMD5Hash: md5BinaryString,  // C2: verify each region after writing
                 reportProgress: (fileIndex, written, total) => {
                     const percent = Math.floor((written / total) * 100);
 
@@ -2661,6 +2734,7 @@ function changeLanguage() {
     const eraseAllHint = document.getElementById('eraseAllHint');
     if (eraseAllLabel) eraseAllLabel.textContent = translate('eraseAllLabel');
     if (eraseAllHint) eraseAllHint.textContent = translate('eraseAllHint');
+    updateEraseAllNote();
 
     // Update flash baudrate option texts
     const flashBaudrateLabel = document.getElementById('flashBaudrateLabel');
@@ -3707,23 +3781,43 @@ function createProjectCard(project, index) {
         }
         iconContainer.appendChild(iconRow);
         
-        // Firmware download link (below icon row)
+        // Download line (below icon row): firmware download, and (U35) the
+        // debug symbols (.elf) package when the selected version has one.
         if (project.downloadFirmware) {
+            const downloadRow = document.createElement('div');
+            downloadRow.className = 'firmware-download-row';
+
             const downloadLink = document.createElement('a');
             const downloadHref = getProjectDownloadFirmware(project);
             downloadLink.href = downloadHref;
             downloadLink.download = '';
             downloadLink.className = 'firmware-download-link';
             downloadLink.title = translate('downloadFirmware') || 'Download firmware for offline use';
-            downloadLink.innerHTML = `<svg class="firmware-download-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            downloadLink.setAttribute('aria-label', downloadLink.title);
+            downloadLink.innerHTML = `<svg class="firmware-download-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>`;
+            </svg><span class="firmware-download-label">${translate('downloadFirmwareShort')}</span>`;
             if (!downloadHref) {
                 downloadLink.style.display = 'none';
             }
-            iconContainer.appendChild(downloadLink);
+            downloadRow.appendChild(downloadLink);
+
+            const symbolsLink = document.createElement('a');
+            const symbolsHref = getProjectDownloadSymbols(project);
+            symbolsLink.href = symbolsHref;
+            symbolsLink.download = '';
+            symbolsLink.className = 'firmware-symbols-link';
+            symbolsLink.title = translate('downloadSymbols');
+            symbolsLink.setAttribute('aria-label', symbolsLink.title);
+            symbolsLink.innerHTML = `<span class="firmware-symbols-icon" aria-hidden="true">🧝</span><span class="firmware-download-label">${translate('downloadSymbolsShort')}</span>`;
+            if (!symbolsHref) {
+                symbolsLink.style.display = 'none';
+            }
+            downloadRow.appendChild(symbolsLink);
+
+            iconContainer.appendChild(downloadRow);
         }
         
         card.appendChild(iconContainer);
@@ -3940,6 +4034,7 @@ function selectProjectByIndex(index) {
         // Don't select disabled projects
         selectedProject = null;
         selectedProjectVersion = null;
+        updateEraseAllNote();
         resetInstallWizardProgress();
 
         // Hide flash section for disabled projects
@@ -3968,6 +4063,7 @@ function selectProjectByIndex(index) {
         // Don't select project
         selectedProject = null;
         selectedProjectVersion = null;
+        updateEraseAllNote();
         
         // Hide flash section
         if (flashSection) {
@@ -3990,6 +4086,7 @@ function selectProjectByIndex(index) {
     const previousProjectId = selectedProject?.id;
     selectedProject = project;
     selectedProjectVersion = getCurrentProjectVersion(project) || getActiveProjectVersion(project);
+    updateEraseAllNote();
     if (previousProjectId !== project.id) {
         resetInstallWizardProgress();
     }
@@ -4102,6 +4199,22 @@ function updateCarouselLanguage() {
         const badge = card.querySelector('.project-badge');
         if (badge && project.badge) {
             badge.textContent = project.badge[currentLang] || project.badge.en;
+        }
+
+        // Download line: labels and tooltips (firmware, U35 symbols)
+        const downloadLink = card.querySelector('.firmware-download-link');
+        if (downloadLink) {
+            downloadLink.title = translate('downloadFirmware');
+            downloadLink.setAttribute('aria-label', downloadLink.title);
+            const label = downloadLink.querySelector('.firmware-download-label');
+            if (label) label.textContent = translate('downloadFirmwareShort');
+        }
+        const symbolsLink = card.querySelector('.firmware-symbols-link');
+        if (symbolsLink) {
+            symbolsLink.title = translate('downloadSymbols');
+            symbolsLink.setAttribute('aria-label', symbolsLink.title);
+            const label = symbolsLink.querySelector('.firmware-download-label');
+            if (label) label.textContent = translate('downloadSymbolsShort');
         }
     });
 }

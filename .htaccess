@@ -12,19 +12,31 @@ AddOutputFilter INCLUDES .html
 XBitHack On
 
 # ==============================================================
+# === Never serve the maintenance allow-list (if uploaded here by mistake) ===
+# ==============================================================
+RewriteRule ^maintenance-allow - [R=404,L]
+
+# ==============================================================
 # === MAINTENANCE MODE (enabled only if the file exists) ===
 # ==============================================================
-# To enable   → create an empty file named ".maintenance.on" at the root
-# To disable  → simply delete this file
+# To enable   → upload an empty file named ".maintenance.on" to the root
+# To disable  → delete this file
+#
+# Addresses that still see the site during maintenance are NOT in this file
+# (the repository is public). Each allowed address is an empty file named
+# after the address, in a folder ONE LEVEL ABOVE the document root:
+#     <document root>/../maintenance-allow/<address>
+# Example: maintenance-allow/192.0.2.10 (see maintenance-allow.example/).
+# mod_rewrite only tests that the file exists (-f), the same test as for
+# ".maintenance.on", so no Include, SetEnv or PHP is needed.
 
-# 1. Set environment variable ONLY for YOUR IP (when maintenance file exists)
+# 1. Set an environment variable while the maintenance file exists
 RewriteCond %{DOCUMENT_ROOT}/.maintenance.on -f
 RewriteRule ^ - [E=MAINTENANCE_MODE:1]
 
-# 2. Redirect EVERYONE ELSE (only if maintenance file exists)
+# 2. Redirect everyone except the allowed addresses (only if maintenance file exists)
 RewriteCond %{DOCUMENT_ROOT}/.maintenance.on -f
-RewriteCond %{REMOTE_ADDR} !^114\.37\.135\.124$
-RewriteCond %{REMOTE_ADDR} !^2001:b011:2020:70c7:c4d8:322e:e99d:efcb$
+RewriteCond %{DOCUMENT_ROOT}/../maintenance-allow/%{REMOTE_ADDR} !-f
 RewriteCond %{REQUEST_URI} !^/maintenance\.html$ [NC]
 RewriteCond %{REQUEST_URI} !\.(css|js|jpg|jpeg|png|gif|ico|svg|webp|woff|woff2|ttf|eot|otf|php|mp4)$ [NC]
 RewriteRule ^ /maintenance.html [R=302,L]

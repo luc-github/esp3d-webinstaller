@@ -1607,6 +1607,22 @@ esp-web-install-button button:hover {
     font-style: italic;
 }
 
+/* Per-version suggestion under "Erase all flash memory" (config.json versions[].eraseAllNote) */
+.flash-option-note {
+    margin: 0 0 8px 32px;
+    padding: 8px 12px;
+    border-left: 4px solid #f0ad4e;
+    background: rgba(240, 173, 78, 0.12);
+    color: #5c4300;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+[data-theme="dark"] .flash-option-note {
+    color: #f5d9a8;
+    background: rgba(240, 173, 78, 0.15);
+}
+
 /* Mobile responsive */
 @media (max-width: 768px) {
     .flash-option-item {
@@ -2170,6 +2186,43 @@ esp-web-install-button button:hover {
 
 .firmware-download-icon {
     display: block;
+}
+
+/* Download line (U35): firmware download + debug symbols (.elf), side by side */
+.firmware-download-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 16px;
+}
+
+.firmware-download-link,
+.firmware-symbols-link {
+    gap: 4px;
+    font-size: 0.8em;
+}
+
+.firmware-symbols-link {
+    color: #999;
+    transition: color 0.2s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.firmware-symbols-link:hover {
+    color: #4fc3f7;
+    transform: scale(1.08);
+}
+
+.firmware-symbols-icon {
+    font-size: 1.25em;
+    line-height: 1;
+}
+
+.firmware-download-label {
+    white-space: nowrap;
 }
     display: flex;
     flex-direction: column;

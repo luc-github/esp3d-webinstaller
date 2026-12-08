@@ -54,35 +54,39 @@ High-level layout (aligned with `repomix-output.xml`’s `<directory_structure>`
 | `page-config.json` | **Page settings**: branding, languages, links (e.g. GitHub), footer, browser_compatibility, theme, error_logging, audio_feedback |
 | `privacy.html`, `terms.html` | Legal pages linked from footer |
 | `.htaccess` | HTTPS redirect, SSI for `.html`, maintenance rules, cache control |
-| `.maintenance.on` | Empty file; **presence** enables maintenance (with `.htaccess` and allowed IPs) |
+| `.maintenance.on` | Empty file; **presence** enables maintenance (with `.htaccess`). Upload it only when maintenance is wanted |
+| `maintenance-allow.example/` | Template for the maintenance allow-list; the real `maintenance-allow/` folder is ignored by git and lives above the document root on the server (README) |
 | **js/** | |
 | `script.js` | Main app logic: config load, carousel, Web Serial, flash flow, audio queue, logging |
-| `esptool-bundle.js` | ESPTool.js bundle (obtained separately, e.g. from unpkg) |
-| `version.js` | Version info for the installer |
+| `esptool-bundle.js` | ESPTool.js bundle, tracked in the repository (esptool-js 0.5.7) |
+| `version.js` | Installer version and build date (raise it, and the `?v=` strings in `index.html`, at each release) |
+| `ads.js` | Google AdSense loader; production only (skipped on localhost and private networks); described in `privacy.html` |
 | **lang/** | |
 | `en.json`, `fr.json` | Per-language strings (UI, errors, etc.) |
 | **PHP (optional, for analytics)** | |
-| `log-flash.php` | POST endpoint: validates secret key, rate limit, origin, honeypot; appends to `flash-counts.json` and `flash-errors.json` |
+| `log-flash.php` | POST endpoint: secret-key file, rate limit, origin (required), project IDs from `config.json`, honeypot, file locking; appends to `flash-counts.json` and `flash-errors.json` |
 | `get-flash-counts.php` | GET: returns flash statistics |
 | `get-flash-errors.php` | GET: returns error log (summary or filtered) |
 | **Data (written by PHP)** | |
 | `flash-counts.json` | Counts per project (total/success/failed) |
 | `flash-errors.json` | Error entries with category, context, timestamps |
 | **firmware/** | |
-| `fluidnc4mb/`, `fluidnc8mb/` | Binaries and release notes for Pibot CNC pendant (4MB/8MB FluidNC) |
+| `<BUILD>/<version>/` | One folder per build and version, e.g. `ESP32_PIBOT_CNC_PENDANT_V1_8MB_wifi_fluidnc/2.0.0a14/`: flash files (`*.bin`, ignored by git, uploaded by hand), `<BUILD>.json` manifest, `releasenotes.html`, download (`esp3dfw.bin` or `<BUILD>_<version>.zip`) |
+| `fluidnc4mbbt/`, `fluidnc8mbbt/` | Old folders, not referenced by `config.json` (to be removed by the maintainer) |
+| **tools/** | `import_release.py`: imports a release from the ESP3D-X build output and checks every link of `config.json` (README) |
 | **images/** | Logos, icons, screenshots (e.g. `powered-logo.png`, `favicon.ico`, `espressif.png`, `fluidnc.svg`, `grblHAL.svg`) |
 | **sounds/** | `en/` (and optionally other langs): MP3s for audio feedback (start, boot, connected, success, error, etc.) |
-| **testing/** | Mirror of production for staging; has its own `.htaccess`, `.maintenance.on`, `maintenance.html`, and optional `flash-counts.json` / `flash-errors.json` |
 | **video/** | Demo/maintenance videos (e.g. `maintenance2.mp4`, `press-boot.mp4`) |
 
-Root and `testing/` both appear in repomix; `testing/` is a deployable copy with separate maintenance and config.
+There is no `testing/` mirror in the repository; a local test uses `php -S localhost:8000` or `serve_no_cache.py`.
 
 ---
 
 ## Tech Stack
 
 - **Frontend:** HTML5, CSS, vanilla JavaScript (no framework)
-- **Serial/Flash:** Web Serial API + **esptool-js** (bundled in `js/esptool-bundle.js`)
+- **Serial/Flash:** Web Serial API + **esptool-js** 0.5.7 (bundled in `js/esptool-bundle.js`); each written region is checked by MD5 (`calculateMD5Hash` in `js/script.js`)
+- **Ads:** Google AdSense via `js/ads.js` (production only)
 - **Backend (optional):** PHP for logging and analytics endpoints
 - **Server:** Apache assumed for SSI and `.htaccess` (maintenance, HTTPS, cache); Nginx can be used with equivalent config
 - **Config:** JSON only (`config.json`, `page-config.json`)
@@ -114,7 +118,8 @@ When analytics is on, `log-flash.php` uses: secret key file, rate limiting by IP
 ## Conventions for Contributors
 
 - Do **not** edit `repomix-output.xml`; it is generated. Edit the actual source files.
-- ESPTool.js is **not** in the repo; document or script the download (e.g. `esptool-js@0.4.5` from unpkg) in README or tooling.
+- ESPTool.js is in the repo (`js/esptool-bundle.js`, 0.5.7); to update it, see README "Updating ESPTool.js".
+- `releaseNotes` in `config.json` are paths relative to the site (`firmware/...`), so a local test opens local files.
 - New languages: add `lang/<code>.json` and a corresponding entry in `page-config.json` → `languages`.
 - New firmware project: add binaries under `firmware/<project>/` and an entry in `config.json` → `projects`.
 
@@ -122,6 +127,6 @@ When analytics is on, `log-flash.php` uses: secret key file, rate limiting by IP
 
 ## File Count / Scope (from repomix)
 
-The packed `repomix-output.xml` includes the directory structure and many text files (HTML, CSS, JS, JSON, PHP, etc.). Binary assets (images, sounds, videos, firmware binaries) are listed in the directory structure but not inlined. The **testing/** tree is included as a parallel structure to the root.
+The packed `repomix-output.xml` includes the directory structure and many text files (HTML, CSS, JS, JSON, PHP, etc.). Binary assets (images, sounds, videos, firmware binaries) are listed in the directory structure but not inlined. The last generated pack is older than the a14 changes; regenerate it before relying on it.
 
 Use this document together with **README.md** and **repomix-output.xml** for consistent context when changing the installer or its configuration.

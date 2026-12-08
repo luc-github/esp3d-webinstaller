@@ -1,1 +1,11 @@
 *.bin
+discussions-consensus/
+
+# Maintenance allow-list: real addresses, server only (see README, "Maintenance mode")
+/maintenance-allow/
+
+# Server-side state: never tracked, never uploaded from here (see README)
+/.maintenance.on
+/flash-counts.json
+/flash-errors.json
+/repomix-output.xml
