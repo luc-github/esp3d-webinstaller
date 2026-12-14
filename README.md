@@ -31,9 +31,11 @@ A modern, browser-based firmware installer for ESP32 devices using the Web Seria
 
 ### Prerequisites
 
-- A web server with PHP support (Apache, Nginx, or local development server)
+- A web server (Apache, Nginx, or local development server; PHP 8+ required only if `analytics: true` is enabled)
 - A compatible browser: Chrome 89+, Edge 89+, or Opera 75+
 - ESP32 device with USB connection
+- **Node.js / npm:** Not required (vanilla HTML/CSS/JS, no build step, no `package.json`, no `node_modules`). Only optional for local JS syntax checking (`node --check js/script.js`).
+- **ESPTool.js:** `0.5.7` (already bundled in `js/esptool-bundle.js`; no `npm install` or build step required).
 
 ### Installation
 
@@ -959,6 +961,12 @@ curl -I https://yourdomain.com/secret_files/mykey.txt
 
 ## 🛠️ Development
 
+### Tooling & Versions
+
+- **Node.js / npm:** Not required to run, build, or deploy the web installer (there is no `package.json`, no `node_modules`, and no build step). Node.js is only optional if you want to run local syntax checks (`node --check js/script.js`); npm is not used.
+- **ESPTool.js:** `0.5.7` (pre-bundled in `js/esptool-bundle.js`, downloaded directly from unpkg; see [Updating ESPTool.js](#updating-esptooljs)).
+- **Python:** `3.9+` (standard library only) for `tools/import_release.py`.
+
 ### Local Development Server
 
 ```bash
@@ -1009,6 +1017,8 @@ For each build the script:
 `--root <folder>` runs everything on another copy of the site (default: this repository), for example to test `--write` on a copy first. `*.bin` files are ignored by git (`.gitignore`), so they must still be uploaded by hand.
 
 ### Updating ESPTool.js
+
+Currently bundled: **`esptool-js` `0.5.7`** (`js/esptool-bundle.js`). No Node.js or npm build step is needed.
 
 To update to a newer version:
 ```bash
